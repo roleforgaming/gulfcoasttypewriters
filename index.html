@@ -66,7 +66,7 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .details{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .details h3{font-size:28px;line-height:32px}
 .price{font-weight:700}
-#sold .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#sold .main-photo{background:var(--cream)}
 #services .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:8px;padding:24px;border:2px solid var(--navy);border-radius:8px}
 .card h3{font-size:28px;line-height:32px}
@@ -96,7 +96,7 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
  .hero .wrap{gap:16px}.hero img{order:-1}
  .hero h1{font-size:40px;line-height:44px}
  h2{font-size:28px;line-height:32px}
- #services .grid,#sold .grid{grid-template-columns:1fr}
+ #services .grid{grid-template-columns:1fr}
  .machine,#contact .wrap{gap:24px}
  .brand{font-size:24px}
  nav{gap:16px}
@@ -135,22 +135,23 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
 <section id="sale"><div class="wrap stack">
 <p class="label">For sale</p>
 <h2>On the bench</h2>
-<div class="strip" id="strip" hidden>
-<button type="button" class="arrow" id="prev" aria-label="Previous machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-<div class="thumbs" id="thumbs"></div>
-<button type="button" class="arrow" id="next" aria-label="Next machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="strip" id="sale-strip" hidden>
+<button type="button" class="arrow" id="sale-prev" aria-label="Previous machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="thumbs" id="sale-thumbs"></div>
+<button type="button" class="arrow" id="sale-next" aria-label="Next machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
-<div class="machine" id="machine" aria-live="polite"></div>
+<div class="machine" id="sale-machine" aria-live="polite"></div>
 </div></section>
 
 <section id="sold"><div class="wrap stack">
 <p class="label">Sold</p>
 <h2>Recently sold</h2>
-<div class="grid">
-<div class="card"><h3>Molle No. 3 (1921)</h3><p class="price">$700</p></div>
-<div class="card"><h3>Custom Midnight Blue Pica Olympia SM3</h3><p class="price">$250</p></div>
-<div class="card"><h3>1964 SCM Musicwriter</h3><p class="price">$1000</p></div>
+<div class="strip" id="sold-strip" hidden>
+<button type="button" class="arrow" id="sold-prev" aria-label="Previous sold machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="thumbs" id="sold-thumbs"></div>
+<button type="button" class="arrow" id="sold-next" aria-label="Next sold machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
+<div class="machine" id="sold-machine" aria-live="polite"></div>
 </div></section>
 
 <section id="services"><div class="wrap stack">
@@ -206,35 +207,53 @@ var MACHINES=[
   desc:"Elite type. More information coming soon.",
   priceLine:"",ship:"",photos:[]}
 ];
-var sel=0,photo=0;
+
+/* ---- Sold. When a machine sells, move its object here from MACHINES and set price to what it sold for. ---- */
+var SOLD=[
+ {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"$700",desc:"",photos:[]},
+ {name:"Custom Midnight Blue Pica Olympia SM3",short:"Olympia SM3",price:"$250",desc:"",photos:[]},
+ {name:"1964 SCM Musicwriter",short:"SCM Musicwriter",price:"$1000",desc:"",photos:[]}
+];
 var $=function(i){return document.getElementById(i)};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function render(){
- var m=MACHINES[sel];
- $('strip').hidden=MACHINES.length<2;
- var th=$('thumbs');th.textContent='';
- MACHINES.forEach(function(x,i){
-  var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
-  var p;if(x.photos.length){p=el('img','ph');p.src=x.photos[0];p.alt=''}else{p=el('span','ph');p.setAttribute('aria-hidden','true')}
-  b.appendChild(p);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,x.price));
-  b.onclick=function(){sel=i;photo=0;render()};th.appendChild(b)});
- var host=$('machine');host.textContent='';
- var g=el('div','gallery'),main;
- if(m.photos.length){main=el('img','main-photo');main.src=m.photos[photo];main.alt=m.name+', photo '+(photo+1)}
- else{main=el('div','main-photo','Photos coming soon')}
- g.appendChild(main);
- if(m.photos.length>1){var gt=el('div','gthumbs');
-  m.photos.forEach(function(s,i){var b=el('button');b.type='button';b.setAttribute('aria-pressed',i===photo);b.setAttribute('aria-label','Show photo '+(i+1));
-   var im=el('img');im.src=s;im.alt='';b.appendChild(im);b.onclick=function(){photo=i;render()};gt.appendChild(b)});g.appendChild(gt)}
- var d=el('div','details');
- d.appendChild(el('h3',null,m.name));d.appendChild(el('p',null,m.desc));if(m.priceLine)d.appendChild(el('p','price',m.priceLine));if(m.ship)d.appendChild(el('p',null,m.ship));
- var a=el('a','btn','Inquire about this machine');a.href='#contact';
- a.onclick=function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
- d.appendChild(a);host.appendChild(g);host.appendChild(d);
+/* One carousel for each list. p is the id prefix ("sale-" or "sold-"). */
+function carousel(p,list,sold){
+ var sel=0,photo=0;
+ function render(){
+  var host=$(p+'machine');host.textContent='';
+  $(p+'strip').hidden=list.length<2;
+  var th=$(p+'thumbs');th.textContent='';
+  if(!list.length){host.appendChild(el('p',null,sold?'Nothing sold yet.':'Nothing on the bench right now.'));return}
+  var m=list[sel];
+  list.forEach(function(x,i){
+   var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
+   var q;if(x.photos.length){q=el('img','ph');q.src=x.photos[0];q.alt=''}else{q=el('span','ph');q.setAttribute('aria-hidden','true')}
+   b.appendChild(q);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,sold?'Sold '+x.price:x.price));
+   b.onclick=function(){sel=i;photo=0;render()};th.appendChild(b)});
+  var g=el('div','gallery'),main;
+  if(m.photos.length){main=el('img','main-photo');main.src=m.photos[photo];main.alt=m.name+', photo '+(photo+1)}
+  else{main=el('div','main-photo',sold?'Sold':'Photos coming soon')}
+  g.appendChild(main);
+  if(m.photos.length>1){var gt=el('div','gthumbs');
+   m.photos.forEach(function(s,i){var b=el('button');b.type='button';b.setAttribute('aria-pressed',i===photo);b.setAttribute('aria-label','Show photo '+(i+1));
+    var im=el('img');im.src=s;im.alt='';b.appendChild(im);b.onclick=function(){photo=i;render()};gt.appendChild(b)});g.appendChild(gt)}
+  var d=el('div','details');
+  d.appendChild(el('h3',null,m.name));
+  if(m.desc)d.appendChild(el('p',null,m.desc));
+  if(sold){if(m.price)d.appendChild(el('p','price','Sold for '+m.price))}
+  else{
+   if(m.priceLine)d.appendChild(el('p','price',m.priceLine));if(m.ship)d.appendChild(el('p',null,m.ship));
+   var a=el('a','btn','Inquire about this machine');a.href='#contact';
+   a.onclick=function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
+   d.appendChild(a)}
+  host.appendChild(g);host.appendChild(d);
+ }
+ $(p+'prev').onclick=function(){sel=(sel+list.length-1)%list.length;photo=0;render()};
+ $(p+'next').onclick=function(){sel=(sel+1)%list.length;photo=0;render()};
+ render();
 }
-$('prev').onclick=function(){sel=(sel+MACHINES.length-1)%MACHINES.length;photo=0;render()};
-$('next').onclick=function(){sel=(sel+1)%MACHINES.length;photo=0;render()};
-render();
+carousel('sale-',MACHINES,false);
+carousel('sold-',SOLD,true);
 
 /* ---- Google Form connection. See README.md, "Connect the contact form". ---- */
 var GFORM={
