@@ -1,6 +1,6 @@
 # Gulf Coast Typewriters website
 
-One static page (index.html) and a logo. No server code, so Cloudflare's drag-and-drop upload works.
+A one-page site (index.html), a blog (blog/), a shared stylesheet (assets/site.css) and a logo. No server code and no build step.
 
 ## Connect the contact form (Google Forms + Google Sheets)
 
@@ -33,3 +33,60 @@ Workers & Pages > Create > Pages > Upload assets. Upload this folder, then add y
 - Add or change machines: edit the `MACHINES` list near the bottom of index.html.
 - Add photos: put JPGs in `assets/` and list them in that machine's `photos`, for example `photos:["assets/molle-1.jpg","assets/molle-2.jpg"]`. Resize them to about 1600px wide first.
 - Edit text directly in index.html.
+
+## Blog
+
+- The list of posts is `POSTS` at the top of `assets/posts.js`. It feeds the "From the blog" section on the front page (posts with `featured:true`, newest 3) and the list at `/blog/`.
+- Each post is a folder with one file: `blog/<slug>/index.html`. The slug is lowercase with dashes, no spaces.
+- Post photos go in `assets/` as JPGs, about 1600px wide, named `<slug>-1.jpg`, `<slug>-2.jpg`.
+- If `POSTS` is empty, the front page hides the blog section and `/blog/` says "First posts coming soon."
+
+To add a post:
+
+1. Create `blog/<slug>/index.html` from the template below.
+2. Add an entry at the top of `POSTS` in `assets/posts.js`:
+   `{slug:"my-post",date:"2026-12-19",title:"My post",summary:"One or two sentences.",featured:true},`
+3. Open the front page, `/blog/` and the post at desktop and phone width before pushing.
+
+Template for `blog/<slug>/index.html` (change the title, description, date and body):
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POST TITLE | Gulf Coast Typewriters</title>
+<meta name="description" content="One or two sentences.">
+<meta property="og:title" content="POST TITLE">
+<meta property="og:description" content="One or two sentences.">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../">Gulf Coast Typewriters</a>
+<nav aria-label="Main"><a href="../../#about">About</a><a href="../../#sale">For sale</a><a href="../../#services">Services</a><a href="../" aria-current="page">Blog</a><a href="../../#contact">Contact</a></nav>
+</div></header>
+
+<main id="content">
+<section class="post"><article class="wrap stack">
+<a class="back" href="../">&larr; All posts</a>
+<header class="head"><p class="meta"><time datetime="2026-12-19">December 19, 2026</time></p><h1>POST TITLE</h1></header>
+<div class="body">
+<p>Paragraph.</p>
+<h2>Subheading</h2>
+<p>Paragraph.</p>
+<figure><img src="../../assets/SLUG-1.jpg" alt="Describe the photo"><figcaption>Caption.</figcaption></figure>
+</div>
+</article></section>
+</main>
+
+<footer><div class="wrap"><span class="n">Gulf Coast Typewriters</span><span class="loc">NAVARRE · FLORIDA</span></div></footer>
+</body>
+</html>
+```
