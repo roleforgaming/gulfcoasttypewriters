@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gulf Coast Typewriters | Typewriter cleaning, repair, sales and consignment in Navarre, Florida</title>
+<meta name="description" content="Typewriter cleaning, repair, sales and consignment in Navarre, Florida. Serving Northwest Florida and Southwest Alabama.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap">
+<style>
+:root{--navy:#16384A;--teal:#0B7A7C;--seafoam:#6CAFB0;--coral:#E4572E;--cream:#F3E3BE;--white:#fff;
+--display:"Special Elite","Courier New",monospace;--mono:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--navy);font-family:var(--mono);font-size:16px;line-height:24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+p{margin:0}
+a{color:var(--teal)}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:var(--white);padding:8px 16px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto}
+section{padding:72px 80px}
+.label{font-size:14px;line-height:20px;font-weight:700;letter-spacing:.3em;color:var(--teal);text-transform:uppercase}
+h2{font-size:40px;line-height:46px}
+.stack{display:flex;flex-direction:column;gap:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--teal);border-radius:8px;background:var(--teal);color:var(--white);font:700 16px/24px var(--mono);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:var(--white)}
+header.top{padding:16px 80px}
+header.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.brand{font:28px/32px var(--display);color:var(--navy);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:32px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);text-decoration:none}
+nav a:hover{color:var(--teal);text-decoration:underline}
+.hero{padding:32px 80px 48px}
+.hero .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.hero h1{font-size:56px;line-height:62px}
+.hero .tag{font-size:20px;line-height:28px;color:var(--teal)}
+.rule{width:96px;height:4px;border-radius:999px;background:var(--coral)}
+.hero img{width:100%;height:auto;display:block}
+.hero .col{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.wave{display:block;width:100%;height:24px}
+#about .wrap{max-width:720px}
+#about p.lead{font-size:18px;line-height:28px}
+#sale{background:var(--cream)}
+#sale .label{color:var(--navy)}
+.strip{display:flex;align-items:center;gap:8px}
+.strip[hidden]{display:none}
+.thumbs{display:flex;gap:12px;overflow-x:auto;flex:1 1 0;min-width:0;padding:4px}
+.thumb{flex:0 0 168px;display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;background:var(--white);border:3px solid var(--seafoam);border-radius:8px;cursor:pointer;color:var(--navy);font:14px/20px var(--mono)}
+.thumb[aria-pressed=true]{border-color:var(--teal)}
+.thumb .ph{display:block;width:100%;aspect-ratio:4/3;background:var(--cream);border-radius:4px;object-fit:cover}
+.thumb b{font-weight:700}
+.arrow{flex:0 0 44px;height:44px;border:2px solid var(--teal);border-radius:999px;background:var(--white);color:var(--teal);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrow:hover{background:var(--teal);color:var(--white)}
+.machine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.gallery{display:flex;flex-direction:column;gap:8px;min-width:0}
+.main-photo{width:100%;aspect-ratio:4/3;background:var(--white);border-radius:8px;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}
+.gthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gthumbs button{padding:0;border:3px solid transparent;border-radius:8px;background:var(--white);cursor:pointer;overflow:hidden}
+.gthumbs button[aria-pressed=true]{border-color:var(--teal)}
+.gthumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.details{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.details h3{font-size:28px;line-height:32px}
+.price{font-weight:700}
+#services .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:24px;border:2px solid var(--navy);border-radius:8px}
+.card h3{font-size:28px;line-height:32px}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.intro{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.intro .direct{display:flex;flex-direction:column;margin-top:8px}
+.intro .direct a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
+form{display:flex;flex-direction:column;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;line-height:20px;font-weight:700}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--navy);border-radius:4px;background:var(--white);color:var(--navy);font:16px/24px var(--mono)}
+textarea{resize:vertical}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#status{min-height:24px;font-weight:700}
+#status.ok{color:var(--teal)}
+#status.err{color:#B3361A}
+footer{background:var(--navy);color:var(--white);padding:32px 80px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer .n{font:20px/28px var(--display)}
+footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
+@media (max-width:860px){
+ section,.hero,header.top,footer{padding-left:24px;padding-right:24px}
+ section{padding-top:48px;padding-bottom:48px}
+ .hero{padding-top:24px;padding-bottom:24px}
+ .hero .wrap,.machine,#contact .wrap,.row{grid-template-columns:1fr}
+ .hero .wrap{gap:16px}.hero img{order:-1}
+ .hero h1{font-size:40px;line-height:44px}
+ h2{font-size:28px;line-height:32px}
+ #services .grid{grid-template-columns:1fr}
+ .machine,#contact .wrap{gap:24px}
+ .brand{font-size:24px}
+ nav{gap:16px}
+ .thumb{flex-basis:132px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top">Gulf Coast Typewriters</a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#sale">For sale</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div class="col">
+<h1>Typewriters cleaned, repaired and typing again</h1>
+<p class="tag">Cleaning · Repair · Sales · Consignment</p>
+<div class="rule" aria-hidden="true"></div>
+<p>Serving Northwest Florida &amp; Southwest Alabama</p>
+<a class="btn" href="#contact">Get in touch</a>
+</div>
+<img src="assets/logo.png" alt="Gulf Coast Typewriters logo: a typewriter with a sunrise on the paper, over two waves" width="1050" height="600">
+</div></div>
+
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 24" preserveAspectRatio="xMidYMid slice"><path d="M0 12 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0" fill="none" stroke="#6CAFB0" stroke-width="5"/></svg>
+
+<section id="about"><div class="wrap stack" style="gap:16px">
+<p class="label">About</p>
+<h2>Hi, I'm Savannah</h2>
+<p class="lead">I'm Savannah Bagby. I clean and repair typewriters in Navarre, Florida. I've brought an Adler back from completely non-functional and revived an Olympia and a Skyriter.</p>
+</div></section>
+
+<section id="sale"><div class="wrap stack">
+<p class="label">For sale</p>
+<h2>On the bench</h2>
+<div class="strip" id="strip" hidden>
+<button type="button" class="arrow" id="prev" aria-label="Previous machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="thumbs" id="thumbs"></div>
+<button type="button" class="arrow" id="next" aria-label="Next machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div class="machine" id="machine" aria-live="polite"></div>
+</div></section>
+
+<section id="services"><div class="wrap stack">
+<p class="label">Services</p>
+<h2>What I do</h2>
+<div class="grid">
+<div class="card"><h3>Cleaning</h3><p>Most machines are a good cleaning away from being your next typing companion.</p></div>
+<div class="card"><h3>Repair</h3><p>Sticking typebars, tired mechanisms and machines that no longer work at all.</p></div>
+<div class="card"><h3>Sales</h3><p>Machines I have cleaned and assessed for form &amp; function.</p></div>
+<div class="card"><h3>Consignment</h3><p>Have a typewriter you want to sell? If I don't buy it, I can sell it for you!</p></div>
+</div>
+</div></section>
+
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 24" preserveAspectRatio="xMidYMid slice"><path d="M0 12 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0 q30 -14 60 0 t60 0" fill="none" stroke="#6CAFB0" stroke-width="5"/></svg>
+
+<section id="contact"><div class="wrap">
+<div class="intro">
+<p class="label">Contact</p>
+<h2>Get in touch</h2>
+<p>Ask about a repair, a machine for sale or consignment. I will get back to you.</p>
+<div class="direct"><a href="tel:+18508168903">(850) 816-8903</a><a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a></div>
+</div>
+<form id="form" novalidate>
+<div class="row">
+<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div class="row">
+<div class="field"><label for="f-need">What is this about?</label><select id="f-need" name="need"><option>Cleaning or repair</option><option>A machine for sale</option><option>Consignment</option><option>Something else</option></select></div>
+<div class="field"><label for="f-model">Which machine?</label><input id="f-model" name="model" type="text" placeholder="Yours, or one of mine"></div>
+</div>
+<div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+<div class="hp" aria-hidden="true"><label for="f-co">Leave this empty</label><input id="f-co" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+<div><button class="btn" type="submit" id="send">Send message</button></div>
+<p id="status" role="status"></p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="n">Gulf Coast Typewriters</span><span class="loc">NAVARRE · FLORIDA</span></div></footer>
+
+<script>
+/* ---- Machines for sale. Add a listing by adding an object here. ----
+   photos: file paths in /assets, first one is the thumbnail. Leave [] until you have photos. */
+var MACHINES=[
+ {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"$700 OBO",
+  desc:"Serial 4559. Cleaned and assessed. One tab stop is broken and it types double-spaced only.",
+  priceLine:"$700 or best reasonable offer",ship:"Free shipping, or free local pickup in NW Florida.",
+  photos:[]}
+];
+var sel=0,photo=0;
+var $=function(i){return document.getElementById(i)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function render(){
+ var m=MACHINES[sel];
+ $('strip').hidden=MACHINES.length<2;
+ var th=$('thumbs');th.textContent='';
+ MACHINES.forEach(function(x,i){
+  var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
+  var p;if(x.photos.length){p=el('img','ph');p.src=x.photos[0];p.alt=''}else{p=el('span','ph');p.setAttribute('aria-hidden','true')}
+  b.appendChild(p);b.appendChild(el('b',null,x.short));b.appendChild(el('span',null,x.price));
+  b.onclick=function(){sel=i;photo=0;render()};th.appendChild(b)});
+ var host=$('machine');host.textContent='';
+ var g=el('div','gallery'),main;
+ if(m.photos.length){main=el('img','main-photo');main.src=m.photos[photo];main.alt=m.name+', photo '+(photo+1)}
+ else{main=el('div','main-photo','Photos coming soon')}
+ g.appendChild(main);
+ if(m.photos.length>1){var gt=el('div','gthumbs');
+  m.photos.forEach(function(s,i){var b=el('button');b.type='button';b.setAttribute('aria-pressed',i===photo);b.setAttribute('aria-label','Show photo '+(i+1));
+   var im=el('img');im.src=s;im.alt='';b.appendChild(im);b.onclick=function(){photo=i;render()};gt.appendChild(b)});g.appendChild(gt)}
+ var d=el('div','details');
+ d.appendChild(el('h3',null,m.name));d.appendChild(el('p',null,m.desc));d.appendChild(el('p','price',m.priceLine));d.appendChild(el('p',null,m.ship));
+ var a=el('a','btn','Inquire about this machine');a.href='#contact';
+ a.onclick=function(){$('f-need').value='A machine for sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
+ d.appendChild(a);host.appendChild(g);host.appendChild(d);
+}
+$('prev').onclick=function(){sel=(sel+MACHINES.length-1)%MACHINES.length;photo=0;render()};
+$('next').onclick=function(){sel=(sel+1)%MACHINES.length;photo=0;render()};
+render();
+
+/* ---- Google Form connection. See README.md, "Connect the contact form". ---- */
+var GFORM={
+ url:'PASTE_FORM_URL_HERE', /* ends in /formResponse */
+ entries:{name:'entry.0000000001',email:'entry.0000000002',need:'entry.0000000003',model:'entry.0000000004',message:'entry.0000000005'}
+};
+
+var form=$('form'),statusEl=$('status'),send=$('send');
+function done(cls,msg){statusEl.className=cls;statusEl.textContent=msg;send.disabled=false;send.textContent='Send message'}
+form.addEventListener('submit',function(e){
+ e.preventDefault();statusEl.className='';statusEl.textContent='';
+ if(!form.name.value.trim()||!form.email.value||!form.email.validity.valid||!form.message.value.trim()){
+  done('err','Please fill in your name, a valid email and a message.');return}
+ if(form.company.value){done('ok','Thanks. Your message was sent and I will get back to you.');return} /* honeypot */
+ if(GFORM.url.indexOf('PASTE')===0){done('err','The form is not connected yet. Please call or email instead.');return}
+ send.disabled=true;send.textContent='Sending...';
+ var body=new URLSearchParams();
+ ['name','email','need','model','message'].forEach(function(k){body.append(GFORM.entries[k],form.elements[k].value.trim())});
+ fetch(GFORM.url,{method:'POST',mode:'no-cors',body:body})
+ .then(function(){done('ok','Thanks. Your message was sent and I will get back to you.');form.reset()})
+ .catch(function(){done('err','Something went wrong. Please call or email instead.')});
+});
+</script>
+</body>
+</html>
