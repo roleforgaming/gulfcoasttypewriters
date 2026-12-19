@@ -139,6 +139,9 @@ function carousel(p,list,sold){
    var q;if(x.photos.length){q=el('img','ph');q.src=x.photos[0];q.alt=''}else{q=el('span','ph');q.setAttribute('aria-hidden','true')}
    b.appendChild(q);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,sold?'Sold '+x.price:x.price));
    b.onclick=function(){sel=i;render()};th.appendChild(b)});
+  /* The row is rebuilt on every change, so scroll the active thumbnail back to the middle of it. */
+  var cur=th.children[sel];
+  th.scrollLeft+=cur.getBoundingClientRect().left-th.getBoundingClientRect().left-(th.clientWidth-cur.offsetWidth)/2;
   var m=list[sel];
   renderMachine(host,m,{sold:sold,base:'',level:'h3',inquireHref:'#contact',
    onInquire:function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)}});

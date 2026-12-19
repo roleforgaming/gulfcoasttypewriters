@@ -14,12 +14,12 @@ var MACHINES=[
   priceLine:"",ship:"",photos:[]}
 ];
 
-/* ---- Sold. When a machine sells, move its object here from MACHINES and set price to what it sold for.
+/* ---- Sold. When a machine sells, move its object here from MACHINES and set price to "" (sold prices are not shown).
    Keep its slug and its listing page, so an old shared link says "Sold" instead of showing an error. ---- */
 var SOLD=[
- {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"$700",desc:"",photos:[]},
- {name:"Custom Midnight Blue Pica Olympia SM3",short:"Olympia SM3",price:"$250",desc:"",photos:[]},
- {name:"1964 SCM Musicwriter",short:"SCM Musicwriter",price:"$1000",desc:"",photos:[]}
+ {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"",desc:"",photos:[]},
+ {name:"Custom Midnight Blue Pica Olympia SM3",short:"Olympia SM3",price:"",desc:"",photos:[]},
+ {name:"1964 SCM Musicwriter",short:"SCM Musicwriter",price:"",desc:"",photos:[]}
 ];
 
 /* ---- Rendering. No need to edit below this line. ---- */
