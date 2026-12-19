@@ -63,7 +63,9 @@
 <div class="thumbs" id="sale-thumbs"></div>
 <button type="button" class="arrow" id="sale-next" aria-label="Next machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
-<div class="machine" id="sale-machine" aria-live="polite"></div>
+<div class="machine" id="sale-machine"></div>
+<p class="sr" id="sale-live" role="status"></p>
+<noscript><p>The machines for sale need JavaScript to show here. Call <a href="tel:+18505653381">(850) 565-3381</a> or email <a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a> to ask what is on the bench.</p></noscript>
 </div></section>
 
 <section id="sold"><div class="wrap stack">
@@ -74,7 +76,9 @@
 <div class="thumbs" id="sold-thumbs"></div>
 <button type="button" class="arrow" id="sold-next" aria-label="Next sold machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
-<div class="machine" id="sold-machine" aria-live="polite"></div>
+<div class="machine" id="sold-machine"></div>
+<p class="sr" id="sold-live" role="status"></p>
+<noscript><p>The sold machines need JavaScript to show here.</p></noscript>
 </div></section>
 
 <section id="services"><div class="wrap stack">
@@ -106,14 +110,14 @@
 </div>
 <form id="form" novalidate>
 <div class="row">
-<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="f-name">Your name<span class="req"> (required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="f-email">Your email<span class="req"> (required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 </div>
 <div class="row">
 <div class="field"><label for="f-need">What is this about?</label><select id="f-need" name="need"><option>Cleaning or Repair</option><option>A Machine For Sale</option><option>Consignment</option><option>Something Else</option></select></div>
 <div class="field"><label for="f-model">Which machine?</label><input id="f-model" name="model" type="text" placeholder="Yours, or one of mine"></div>
 </div>
-<div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+<div class="field"><label for="f-msg">Your message<span class="req"> (required)</span></label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
 <div class="hp" aria-hidden="true"><label for="f-co">Leave this empty</label><input id="f-co" name="company" type="text" tabindex="-1" autocomplete="off"></div>
 <div><button class="btn" type="submit" id="send">Send message</button></div>
 <p id="status" role="status"></p>
@@ -129,7 +133,8 @@
 /* One carousel for each list. p is the id prefix ("sale-" or "sold-"). The machines themselves are in assets/machines.js. */
 function carousel(p,list,sold){
  var sel=0;
- function render(){
+ /* say: announce the machine now showing (not on first load). refocus: put focus back on the active thumbnail, since the row is rebuilt. */
+ function render(say,refocus){
   var host=$(p+'machine');host.textContent='';
   $(p+'strip').hidden=list.length<2;
   var th=$(p+'thumbs');th.textContent='';
@@ -138,16 +143,18 @@ function carousel(p,list,sold){
    var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
    var q;if(x.photos.length){q=el('img','ph');q.src=x.photos[0];q.alt=''}else{q=el('span','ph');q.setAttribute('aria-hidden','true')}
    b.appendChild(q);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,sold?'Sold '+x.price:x.price));
-   b.onclick=function(){sel=i;render()};th.appendChild(b)});
+   b.onclick=function(){sel=i;render(true,true)};th.appendChild(b)});
   /* The row is rebuilt on every change, so scroll the active thumbnail back to the middle of it. */
   var cur=th.children[sel];
   th.scrollLeft+=cur.getBoundingClientRect().left-th.getBoundingClientRect().left-(th.clientWidth-cur.offsetWidth)/2;
+  if(refocus)cur.focus({preventScroll:true});
   var m=list[sel];
+  if(say)$(p+'live').textContent='Showing '+m.name+', '+(sel+1)+' of '+list.length;
   renderMachine(host,m,{sold:sold,base:'',level:'h3',inquireHref:'#contact',
    onInquire:function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)}});
  }
- $(p+'prev').onclick=function(){sel=(sel+list.length-1)%list.length;render()};
- $(p+'next').onclick=function(){sel=(sel+1)%list.length;render()};
+ $(p+'prev').onclick=function(){sel=(sel+list.length-1)%list.length;render(true)};
+ $(p+'next').onclick=function(){sel=(sel+1)%list.length;render(true)};
  render();
 }
 carousel('sale-',MACHINES,false);
@@ -165,11 +172,17 @@ var GFORM={
 };
 
 var form=$('form'),statusEl=$('status'),send=$('send');
+['name','email','message'].forEach(function(k){form.elements[k].addEventListener('input',function(){this.removeAttribute('aria-invalid')})});
 function done(cls,msg){statusEl.className=cls;statusEl.textContent=msg;send.disabled=false;send.textContent='Send message'}
 form.addEventListener('submit',function(e){
  e.preventDefault();statusEl.className='';statusEl.textContent='';
- if(!form.name.value.trim()||!form.email.value||!form.email.validity.valid||!form.message.value.trim()){
-  done('err','Please fill in your name, a valid email and a message.');return}
+ var bad=[],why=[];
+ [['name','your name',!form.name.value.trim()],['email','a valid email address',!form.email.value||!form.email.validity.valid],['message','your message',!form.message.value.trim()]].forEach(function(c){
+  var f=form.elements[c[0]];
+  if(c[2]){bad.push(f);why.push(c[1]);f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','status')}
+  else{f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby')}});
+ if(bad.length){
+  done('err','Please enter '+why.join(', ').replace(/, ([^,]*)$/,' and $1')+'.');bad[0].focus();return}
  if(form.company.value){done('ok','Thanks. Your message was sent and I will get back to you.');return} /* honeypot */
  if(!GFORM.url||GFORM.url.indexOf('PASTE')===0){done('err','The form is not connected yet. Please call or email instead.');return}
  send.disabled=true;send.textContent='Sending...';
