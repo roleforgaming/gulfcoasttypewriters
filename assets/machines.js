@@ -3,6 +3,10 @@
    photos: file paths in /assets, first one is the thumbnail. Leave [] until you have photos.
    Adding a listing also needs its page: for-sale/<slug>/index.html (see README.md). */
 var MACHINES=[
+ {slug:"adler-universal-39",name:"Adler Universal 39 (1965)",short:"Adler Universal 39",price:"$125",
+  desc:"Serial 8107744. Cleaned and repaired: the carriage, escapement and ribbon lifter all work. Every key and function works except the tab button. Comes with the original cover (small tear at one corner), a printed copy of the manual and a new bichrome silk ribbon.",
+  priceLine:"$125",ship:"Local pickup only.",
+  photos:["assets/adler-39-1.jpg","assets/adler-39-2.jpg","assets/adler-39-3.jpg","assets/adler-39-4.jpg","assets/adler-39-5.jpg"]},
  {slug:"olympia-monica",name:"Olympia Monica",short:"Olympia Monica",price:"",
   desc:"Custom cream and blue. Pica type, QWERTZ keyboard. More information coming soon.",
   priceLine:"",ship:"",photos:[]},
