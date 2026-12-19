@@ -66,6 +66,7 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .details{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .details h3{font-size:28px;line-height:32px}
 .price{font-weight:700}
+#sold .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 #services .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:8px;padding:24px;border:2px solid var(--navy);border-radius:8px}
 .card h3{font-size:28px;line-height:32px}
@@ -95,7 +96,7 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
  .hero .wrap{gap:16px}.hero img{order:-1}
  .hero h1{font-size:40px;line-height:44px}
  h2{font-size:28px;line-height:32px}
- #services .grid{grid-template-columns:1fr}
+ #services .grid,#sold .grid{grid-template-columns:1fr}
  .machine,#contact .wrap{gap:24px}
  .brand{font-size:24px}
  nav{gap:16px}
@@ -127,8 +128,8 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
 
 <section id="about"><div class="wrap stack" style="gap:16px">
 <p class="label">About</p>
-<h2>Hi, I'm Savannah</h2>
-<p class="lead">I'm Savannah Bagby. I clean and repair typewriters in Navarre, Florida. I've brought an Adler back from completely non-functional and revived an Olympia and a Skyriter.</p>
+<h2>Hi, I'm Savannah Bagby</h2>
+<p class="lead">I'm a typewriter enthusiast in the Florida Panhandle. I buy, repair, and sell machines, as well as help others sell their machines! If you are interested in getting a typewriter, I can help you purchase your first one; I also am happy to help find a specific model you may be searching for. Whatever typewriter needs you have, I'm your girl! Send me an email, shoot me a text, or give me a call.</p>
 </div></section>
 
 <section id="sale"><div class="wrap stack">
@@ -140,6 +141,16 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
 <button type="button" class="arrow" id="next" aria-label="Next machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 <div class="machine" id="machine" aria-live="polite"></div>
+</div></section>
+
+<section id="sold"><div class="wrap stack">
+<p class="label">Sold</p>
+<h2>Recently sold</h2>
+<div class="grid">
+<div class="card"><h3>Molle No. 3 (1921)</h3><p class="price">$700</p></div>
+<div class="card"><h3>Custom Midnight Blue Pica Olympia SM3</h3><p class="price">$250</p></div>
+<div class="card"><h3>1964 SCM Musicwriter</h3><p class="price">$1000</p></div>
+</div>
 </div></section>
 
 <section id="services"><div class="wrap stack">
@@ -160,7 +171,7 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
 <p class="label">Contact</p>
 <h2>Get in touch</h2>
 <p>Ask about a repair, a machine for sale or consignment. I will get back to you.</p>
-<div class="direct"><a href="tel:+18508168903">(850) 816-8903</a><a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a></div>
+<div class="direct"><a href="tel:+18505653381">(850) 565-3381</a><a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a></div>
 </div>
 <form id="form" novalidate>
 <div class="row">
@@ -185,10 +196,15 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
 /* ---- Machines for sale. Add a listing by adding an object here. ----
    photos: file paths in /assets, first one is the thumbnail. Leave [] until you have photos. */
 var MACHINES=[
- {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"$700 OBO",
-  desc:"Serial 4559. Cleaned and assessed. One tab stop is broken and it types double-spaced only.",
-  priceLine:"$700 or best reasonable offer",ship:"Free shipping, or free local pickup in NW Florida.",
-  photos:[]}
+ {name:"Olympia Monica",short:"Olympia Monica",price:"",
+  desc:"Custom cream and blue. Pica type, QWERTZ keyboard. More information coming soon.",
+  priceLine:"",ship:"",photos:[]},
+ {name:"Hermes 3000, 2nd generation",short:"Hermes 3000",price:"",
+  desc:"Techno. Pica type. More information coming soon.",
+  priceLine:"",ship:"",photos:[]},
+ {name:"Olympia SG3-N",short:"Olympia SG3-N",price:"",
+  desc:"Elite type. More information coming soon.",
+  priceLine:"",ship:"",photos:[]}
 ];
 var sel=0,photo=0;
 var $=function(i){return document.getElementById(i)};
@@ -200,7 +216,7 @@ function render(){
  MACHINES.forEach(function(x,i){
   var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
   var p;if(x.photos.length){p=el('img','ph');p.src=x.photos[0];p.alt=''}else{p=el('span','ph');p.setAttribute('aria-hidden','true')}
-  b.appendChild(p);b.appendChild(el('b',null,x.short));b.appendChild(el('span',null,x.price));
+  b.appendChild(p);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,x.price));
   b.onclick=function(){sel=i;photo=0;render()};th.appendChild(b)});
  var host=$('machine');host.textContent='';
  var g=el('div','gallery'),main;
@@ -211,7 +227,7 @@ function render(){
   m.photos.forEach(function(s,i){var b=el('button');b.type='button';b.setAttribute('aria-pressed',i===photo);b.setAttribute('aria-label','Show photo '+(i+1));
    var im=el('img');im.src=s;im.alt='';b.appendChild(im);b.onclick=function(){photo=i;render()};gt.appendChild(b)});g.appendChild(gt)}
  var d=el('div','details');
- d.appendChild(el('h3',null,m.name));d.appendChild(el('p',null,m.desc));d.appendChild(el('p','price',m.priceLine));d.appendChild(el('p',null,m.ship));
+ d.appendChild(el('h3',null,m.name));d.appendChild(el('p',null,m.desc));if(m.priceLine)d.appendChild(el('p','price',m.priceLine));if(m.ship)d.appendChild(el('p',null,m.ship));
  var a=el('a','btn','Inquire about this machine');a.href='#contact';
  a.onclick=function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
  d.appendChild(a);host.appendChild(g);host.appendChild(d);
