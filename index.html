@@ -168,7 +168,7 @@ footer .loc{font-size:13px;line-height:24px;letter-spacing:.25em}
 <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 </div>
 <div class="row">
-<div class="field"><label for="f-need">What is this about?</label><select id="f-need" name="need"><option>Cleaning or repair</option><option>A machine for sale</option><option>Consignment</option><option>Something else</option></select></div>
+<div class="field"><label for="f-need">What is this about?</label><select id="f-need" name="need"><option>Cleaning or Repair</option><option>A Machine For Sale</option><option>Consignment</option><option>Something Else</option></select></div>
 <div class="field"><label for="f-model">Which machine?</label><input id="f-model" name="model" type="text" placeholder="Yours, or one of mine"></div>
 </div>
 <div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
@@ -213,7 +213,7 @@ function render(){
  var d=el('div','details');
  d.appendChild(el('h3',null,m.name));d.appendChild(el('p',null,m.desc));d.appendChild(el('p','price',m.priceLine));d.appendChild(el('p',null,m.ship));
  var a=el('a','btn','Inquire about this machine');a.href='#contact';
- a.onclick=function(){$('f-need').value='A machine for sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
+ a.onclick=function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
  d.appendChild(a);host.appendChild(g);host.appendChild(d);
 }
 $('prev').onclick=function(){sel=(sel+MACHINES.length-1)%MACHINES.length;photo=0;render()};
@@ -222,8 +222,8 @@ render();
 
 /* ---- Google Form connection. See README.md, "Connect the contact form". ---- */
 var GFORM={
- url:'PASTE_FORM_URL_HERE', /* ends in /formResponse */
- entries:{name:'entry.0000000001',email:'entry.0000000002',need:'entry.0000000003',model:'entry.0000000004',message:'entry.0000000005'}
+ url:'https://docs.google.com/forms/d/e/1FAIpQLSczaSHcYweis7PgmVWEItKzIqH4IebYlvld7x5taXdBqXm2oQ/formResponse',
+ entries:{name:'entry.1537189688',email:'entry.250257507',need:'entry.428595097',model:'entry.676880905',message:'entry.146300933'}
 };
 
 var form=$('form'),statusEl=$('status'),send=$('send');
@@ -233,7 +233,7 @@ form.addEventListener('submit',function(e){
  if(!form.name.value.trim()||!form.email.value||!form.email.validity.valid||!form.message.value.trim()){
   done('err','Please fill in your name, a valid email and a message.');return}
  if(form.company.value){done('ok','Thanks. Your message was sent and I will get back to you.');return} /* honeypot */
- if(GFORM.url.indexOf('PASTE')===0){done('err','The form is not connected yet. Please call or email instead.');return}
+ if(!GFORM.url||GFORM.url.indexOf('PASTE')===0){done('err','The form is not connected yet. Please call or email instead.');return}
  send.disabled=true;send.textContent='Sending...';
  var body=new URLSearchParams();
  ['name','email','need','model','message'].forEach(function(k){body.append(GFORM.entries[k],form.elements[k].value.trim())});
