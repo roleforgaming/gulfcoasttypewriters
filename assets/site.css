@@ -33,7 +33,7 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .wave{display:block;width:100%;height:24px}
 #about .wrap{max-width:720px}
 #about p.lead{font-size:18px;line-height:28px}
-#sale{background:var(--cream)}
+#sale,.listing{background:var(--cream)}
 #sale .label{color:var(--navy)}
 .strip{display:flex;align-items:center;gap:8px}
 .strip[hidden]{display:none}
@@ -47,12 +47,23 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .machine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
 .gallery{display:flex;flex-direction:column;gap:8px;min-width:0}
 .main-photo{width:100%;aspect-ratio:4/3;background:var(--white);border-radius:8px;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}
-.gthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.gthumbs button{padding:0;border:3px solid transparent;border-radius:8px;background:var(--white);cursor:pointer;overflow:hidden}
+.stage{position:relative;touch-action:pan-y}
+img.main-photo{display:block;object-fit:contain}
+.go{position:absolute;top:50%;transform:translateY(-50%);width:44px;padding:0}
+.go.prev{left:8px}
+.go.next{right:8px}
+.count{position:absolute;right:8px;bottom:8px;padding:0 10px;border-radius:999px;background:var(--navy);color:var(--white);font-size:14px;line-height:24px}
+.gthumbs{position:relative;display:flex;gap:8px;overflow-x:auto}
+.gthumbs button{flex:0 0 calc(25% - 6px);padding:0;border:3px solid transparent;border-radius:8px;background:var(--white);cursor:pointer;overflow:hidden}
 .gthumbs button[aria-pressed=true]{border-color:var(--teal)}
 .gthumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .details{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.details h3{font-size:28px;line-height:32px}
+.details .name{font-size:28px;line-height:32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn.alt{background:var(--white);color:var(--teal)}
+.btn.alt:hover{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.note{display:flex;flex-direction:column;gap:6px;width:100%;font-weight:700;overflow-wrap:anywhere}
+.note:empty{display:none}
 .price{font-weight:700}
 #sold .main-photo{background:var(--cream)}
 #services .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}

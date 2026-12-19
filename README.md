@@ -30,8 +30,14 @@ Workers & Pages > Create > Pages > Upload assets. Upload this folder, then add y
 
 ## Update the site
 
-- Add or change machines: edit the `MACHINES` list near the bottom of index.html.
-- Add photos: put JPGs in `assets/` and list them in that machine's `photos`, for example `photos:["assets/molle-1.jpg","assets/molle-2.jpg"]`. Resize them to about 1600px wide first.
+- Add or change machines: edit `MACHINES` in `assets/machines.js` (it feeds the front page and every listing page).
+- Add photos: put JPGs in `assets/` and list them in that machine's `photos`, for example `photos:["assets/molle-1.jpg","assets/molle-2.jpg"]`. Resize them to about 1600px wide first. More than one photo turns on the arrows, counter, swipe and thumbnail row.
+- Each machine for sale has its own page at `/for-sale/<slug>/`, which is the link the Share button copies. To add one:
+  1. Add the machine to `MACHINES` with a `slug` (lowercase, dashes).
+  2. Copy any `for-sale/<slug>/index.html` to `for-sale/<new-slug>/index.html`. Change the slug in `data-slug`, the `<title>`, the description, `canonical` and `og:url`. Facebook reads those tags, not the script, so they must be in the file.
+  3. Once the machine has photos, set `og:image` in its page to the full address of the first photo, for example `https://gulfcoasttypewriters.com/assets/molle-1.jpg`. Until then it shows the logo.
+  4. Add the page to `sitemap.xml`.
+- When a machine sells, move it to `SOLD` and keep its slug and its page. An old shared link then shows "Sold for ...". Change the page's `<title>` and descriptions to say it sold.
 - Edit text directly in index.html.
 
 ## Blog

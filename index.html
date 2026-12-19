@@ -124,68 +124,36 @@
 <footer><div class="wrap"><span class="n">Gulf Coast Typewriters</span><span class="loc">NAVARRE · FLORIDA</span></div></footer>
 
 <script src="assets/posts.js"></script>
+<script src="assets/machines.js"></script>
 <script>
-/* ---- Machines for sale. Add a listing by adding an object here. ----
-   photos: file paths in /assets, first one is the thumbnail. Leave [] until you have photos. */
-var MACHINES=[
- {name:"Olympia Monica",short:"Olympia Monica",price:"",
-  desc:"Custom cream and blue. Pica type, QWERTZ keyboard. More information coming soon.",
-  priceLine:"",ship:"",photos:[]},
- {name:"Hermes 3000, 2nd generation",short:"Hermes 3000",price:"",
-  desc:"Techno. Pica type. More information coming soon.",
-  priceLine:"",ship:"",photos:[]},
- {name:"Olympia SG3-N",short:"Olympia SG3-N",price:"",
-  desc:"Elite type. More information coming soon.",
-  priceLine:"",ship:"",photos:[]}
-];
-
-/* ---- Sold. When a machine sells, move its object here from MACHINES and set price to what it sold for. ---- */
-var SOLD=[
- {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"$700",desc:"",photos:[]},
- {name:"Custom Midnight Blue Pica Olympia SM3",short:"Olympia SM3",price:"$250",desc:"",photos:[]},
- {name:"1964 SCM Musicwriter",short:"SCM Musicwriter",price:"$1000",desc:"",photos:[]}
-];
-var $=function(i){return document.getElementById(i)};
-function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-/* One carousel for each list. p is the id prefix ("sale-" or "sold-"). */
+/* One carousel for each list. p is the id prefix ("sale-" or "sold-"). The machines themselves are in assets/machines.js. */
 function carousel(p,list,sold){
- var sel=0,photo=0;
+ var sel=0;
  function render(){
   var host=$(p+'machine');host.textContent='';
   $(p+'strip').hidden=list.length<2;
   var th=$(p+'thumbs');th.textContent='';
   if(!list.length){host.appendChild(el('p',null,sold?'Nothing sold yet.':'Nothing on the bench right now.'));return}
-  var m=list[sel];
   list.forEach(function(x,i){
    var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
    var q;if(x.photos.length){q=el('img','ph');q.src=x.photos[0];q.alt=''}else{q=el('span','ph');q.setAttribute('aria-hidden','true')}
    b.appendChild(q);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,sold?'Sold '+x.price:x.price));
-   b.onclick=function(){sel=i;photo=0;render()};th.appendChild(b)});
-  var g=el('div','gallery'),main;
-  if(m.photos.length){main=el('img','main-photo');main.src=m.photos[photo];main.alt=m.name+', photo '+(photo+1)}
-  else{main=el('div','main-photo',sold?'Sold':'Photos coming soon')}
-  g.appendChild(main);
-  if(m.photos.length>1){var gt=el('div','gthumbs');
-   m.photos.forEach(function(s,i){var b=el('button');b.type='button';b.setAttribute('aria-pressed',i===photo);b.setAttribute('aria-label','Show photo '+(i+1));
-    var im=el('img');im.src=s;im.alt='';b.appendChild(im);b.onclick=function(){photo=i;render()};gt.appendChild(b)});g.appendChild(gt)}
-  var d=el('div','details');
-  d.appendChild(el('h3',null,m.name));
-  if(m.desc)d.appendChild(el('p',null,m.desc));
-  if(sold){if(m.price)d.appendChild(el('p','price','Sold for '+m.price))}
-  else{
-   if(m.priceLine)d.appendChild(el('p','price',m.priceLine));if(m.ship)d.appendChild(el('p',null,m.ship));
-   var a=el('a','btn','Inquire about this machine');a.href='#contact';
-   a.onclick=function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)};
-   d.appendChild(a)}
-  host.appendChild(g);host.appendChild(d);
+   b.onclick=function(){sel=i;render()};th.appendChild(b)});
+  var m=list[sel];
+  renderMachine(host,m,{sold:sold,base:'',level:'h3',inquireHref:'#contact',
+   onInquire:function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)}});
  }
- $(p+'prev').onclick=function(){sel=(sel+list.length-1)%list.length;photo=0;render()};
- $(p+'next').onclick=function(){sel=(sel+1)%list.length;photo=0;render()};
+ $(p+'prev').onclick=function(){sel=(sel+list.length-1)%list.length;render()};
+ $(p+'next').onclick=function(){sel=(sel+1)%list.length;render()};
  render();
 }
 carousel('sale-',MACHINES,false);
 carousel('sold-',SOLD,true);
 if(renderPosts('blog-featured',{base:'blog/',featuredOnly:true,max:3}))$('blog').hidden=false;
+
+/* A listing page's Inquire button comes here as /?machine=<slug>#contact. Fill in the form for that machine. */
+var wanted=new URLSearchParams(location.search).get('machine');
+if(wanted)MACHINES.forEach(function(x){if(x.slug===wanted){$('f-need').value='A Machine For Sale';$('f-model').value=x.name}});
 
 /* ---- Google Form connection. See README.md, "Connect the contact form". ---- */
 var GFORM={
