@@ -46,7 +46,8 @@ To add a post:
 1. Create `blog/<slug>/index.html` from the template below.
 2. Add an entry at the top of `POSTS` in `assets/posts.js`:
    `{slug:"my-post",date:"2026-12-19",title:"My post",summary:"One or two sentences.",featured:true},`
-3. Open the front page, `/blog/` and the post at desktop and phone width before pushing.
+3. Add the post to `sitemap.xml`: `<url><loc>https://gulfcoasttypewriters.com/blog/SLUG/</loc><lastmod>2026-12-19</lastmod></url>`. With the first post, also add `https://gulfcoasttypewriters.com/blog/`.
+4. Open the front page, `/blog/` and the post at desktop and phone width before pushing.
 
 Template for `blog/<slug>/index.html` (change the title, description, date and body):
 
@@ -58,9 +59,17 @@ Template for `blog/<slug>/index.html` (change the title, description, date and b
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POST TITLE | Gulf Coast Typewriters</title>
 <meta name="description" content="One or two sentences.">
+<link rel="canonical" href="https://gulfcoasttypewriters.com/blog/SLUG/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gulf Coast Typewriters">
 <meta property="og:title" content="POST TITLE">
 <meta property="og:description" content="One or two sentences.">
-<link rel="icon" href="../../assets/logo.png">
+<meta property="og:url" content="https://gulfcoasttypewriters.com/blog/SLUG/">
+<meta property="og:image" content="https://gulfcoasttypewriters.com/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap">
