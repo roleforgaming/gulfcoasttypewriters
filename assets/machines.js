@@ -54,16 +54,54 @@ function machinesWith(status){return MACHINES.filter(function(m){return m.status
  var PREV='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
  var NEXT='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 
- /* Photo carousel: arrows, counter, swipe, arrow keys and a thumbnail row. */
+ var CLOSE='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+ /* Full-size photo pop-up. A native dialog: Esc closes it, focus stays inside and goes back to the photo afterward.
+    Arrow keys, the arrow buttons and swipe move between photos. Clicking the dark area closes it. */
+ function lightbox(m,o,start,onClose){
+  var n=m.photos.length,i=start,dlg=el('dialog','lightbox'),stage=el('div','lb-stage'),img=el('img');
+  dlg.setAttribute('aria-label','Photos of '+m.name);
+  stage.appendChild(img);dlg.appendChild(stage);
+  var count=n>1?el('span','count lb-count'):null;
+  function show(k){
+   i=(k+n)%n;img.src=o.base+m.photos[i];img.alt=m.name+', photo '+(i+1)+' of '+n;
+   if(count)count.textContent=(i+1)+' / '+n;
+   if(n>1)[i+1,i-1].forEach(function(j){new Image().src=o.base+m.photos[(j+n)%n]});
+  }
+  var x=el('button','arrow lb-x');x.type='button';x.setAttribute('aria-label','Close photo');x.innerHTML=CLOSE;x.onclick=function(){dlg.close()};
+  stage.appendChild(x);
+  if(n>1){
+   var pb=el('button','arrow lb-prev');pb.type='button';pb.setAttribute('aria-label','Previous photo');pb.innerHTML=PREV;pb.onclick=function(){show(i-1)};
+   var nb=el('button','arrow lb-next');nb.type='button';nb.setAttribute('aria-label','Next photo');nb.innerHTML=NEXT;nb.onclick=function(){show(i+1)};
+   stage.appendChild(pb);stage.appendChild(nb);stage.appendChild(count);
+   dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}});
+   var x0=null;
+   stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+   stage.addEventListener('touchend',function(e){
+    if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>40)show(i+(dx<0?1:-1))},{passive:true});
+  }
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===stage)dlg.close()});
+  dlg.addEventListener('close',function(){dlg.remove();if(onClose)onClose(i)});
+  document.body.appendChild(dlg);show(i);dlg.showModal();
+ }
+
+ /* Photo carousel: arrows, counter, swipe, arrow keys and a thumbnail row. Click a photo to enlarge it. */
  function gallery(m,o){
   var n=m.photos.length,i=0,g=el('div','gallery'),stage=el('div','stage');
   g.appendChild(stage);
   if(!n){stage.appendChild(el('div','main-photo',m.status==='sold'?'Sold':'Photos coming soon'));return g}
-  var img=el('img','main-photo');stage.appendChild(img);
+  var img=el('img','main-photo zoom');stage.appendChild(img);
+  img.tabIndex=0;img.setAttribute('role','button');
+  img.onclick=function(){lightbox(m,o,i,function(k){show(k)})};
+  img.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();img.onclick()}};
   var count,thumbs=[],strip;
   function show(k){
    i=(k+n)%n;
    img.src=o.base+m.photos[i];img.alt=m.name+', photo '+(i+1)+' of '+n;
+   img.setAttribute('aria-label','Enlarge photo '+(i+1)+' of '+n+' of '+m.name);
    if(n<2)return;
    count.textContent=(i+1)+' / '+n;
    thumbs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
