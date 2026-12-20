@@ -28,7 +28,7 @@ var MACHINES=[
   price:"$125",priceLine:"$125",ship:"Local pickup only.",
   photos:["assets/adler-39-1.jpg","assets/adler-39-2.jpg","assets/adler-39-3.jpg","assets/adler-39-4.jpg","assets/adler-39-5.jpg"]},
  {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and blue",photos:[]},
- {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Pica",finish:"Techno",photos:[]},
+ {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Techno pica",photos:[]},
  {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:[]},
  {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
  {status:"sold",brand:"Molle",model:"No. 3",year:"1921",photos:[]},
