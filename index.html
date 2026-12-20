@@ -169,7 +169,7 @@ function carousel(status){
   list.forEach(function(x,i){
    var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
    var q;if(x.photos.length){q=el('img','ph');q.src=x.photos[0];q.alt=''}else{q=el('span','ph');q.setAttribute('aria-hidden','true')}
-   b.appendChild(q);b.appendChild(el('b',null,x.short));if(status==='sale'&&x.price)b.appendChild(el('span',null,x.price));
+   b.appendChild(q);b.appendChild(el('b',null,x.short));if(status==='sale')b.appendChild(el('span',null,x.price||'Coming soon'));
    b.onclick=function(){sel=i;render(true,true)};th.appendChild(b)});
   /* The row is rebuilt on every change, so scroll the active thumbnail back to the middle of it. */
   var cur=th.children[sel];

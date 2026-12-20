@@ -30,11 +30,13 @@ var MACHINES=[
   price:"$125",priceLine:"$125",ship:"Local pickup only.",
   photos:["assets/adler-39-1.jpg","assets/adler-39-2.jpg","assets/adler-39-3.jpg","assets/adler-39-4.jpg","assets/adler-39-5.jpg"]},
  {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and blue",photos:[]},
- {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Techno pica",photos:[]},
- {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:[]},
+ {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Techno pica",specimen:"assets/hermes-3000-type.jpg",photos:["assets/hermes-3000-1.jpg"]},
+ {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:["assets/olympia-sg3-n-1.jpg"]},
  {status:"bench",brand:"Remington",model:"Noiseless Model Seven",year:"1947",photos:["assets/remington-noiseless-7-1.jpg","assets/remington-noiseless-7-2.jpg","assets/remington-noiseless-7-3.jpg"]},
+ {status:"bench",brand:"Royal",model:"Quiet De Luxe",photos:["assets/royal-quiet-de-luxe-1.jpg"]},
+ {status:"collection",brand:"Smith-Corona",model:"Silent-Super",photos:["assets/smith-corona-silent-super-1.jpg"]},
  {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
- {status:"sold",brand:"Molle",model:"No. 3",year:"1921",photos:[]},
+ {status:"sold",brand:"Molle",model:"No. 3",year:"1921",specimen:"assets/molle-no-3-type.jpg",photos:["assets/molle-no-3-2.jpg","assets/molle-no-3-3.jpg","assets/molle-no-3-1.jpg","assets/molle-no-3-4.jpg","assets/molle-no-3-5.jpg","assets/molle-no-3-6.jpg","assets/molle-no-3-7.jpg"]},
  {status:"sold",brand:"Olympia",model:"SM3",typeface:"Pica",finish:"Custom midnight blue",photos:[]},
  {status:"sold",brand:"SCM",model:"Musicwriter",year:"1964",photos:[]}
 ];
@@ -176,7 +178,7 @@ function machinesWith(status){return MACHINES.filter(function(m){return m.status
   if(m.status==='sold')return d;
   if(m.status==='collection')return d;
   if(m.status==='sale'){
-   if(m.priceLine)d.appendChild(el('p','price',m.priceLine));
+   d.appendChild(el('p','price',m.priceLine||'Coming soon'));
    if(m.ship)d.appendChild(el('p',null,m.ship))}
   var row=el('div','actions'),b=el('a','btn','Inquire about this machine');
   b.href=o.inquireHref;if(o.onInquire)b.onclick=o.onInquire;
