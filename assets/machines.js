@@ -15,6 +15,8 @@
      tdb                  full https:// link to its Typewriter Database page
      specimen             photo of a line typed on the machine, like "assets/adler-39-type.jpg"
      photos               file paths in /assets. The first one is the thumbnail. [] until there are photos.
+     destination          bench machines only. "sale" shows "Planned for sale". "collection" shows "Planned for my collection".
+                          Leave it out if undecided. When the machine moves sections, change its status and remove this.
    For sale only: price (thumbnail), priceLine, ship. Sold prices are not shown.
    slug: lowercase, dashes. It is the folder name of the listing page /for-sale/<slug>/.
    Anything with a listing page needs a slug. Keep the slug and the page when a machine sells or moves,
@@ -30,6 +32,7 @@ var MACHINES=[
  {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and blue",photos:[]},
  {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Techno pica",photos:[]},
  {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:[]},
+ {status:"bench",brand:"Remington",model:"Noiseless Model Seven",year:"1947",photos:[]},
  {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
  {status:"sold",brand:"Molle",model:"No. 3",year:"1921",photos:[]},
  {status:"sold",brand:"Olympia",model:"SM3",typeface:"Pica",finish:"Custom midnight blue",photos:[]},
@@ -110,12 +113,14 @@ function machinesWith(status){return MACHINES.filter(function(m){return m.status
  }
 
  /* The same rows in the same order for every machine. A row with no value is left out. */
+ var DEST={sale:'Planned for sale',collection:'Planned for my collection'};
  var ROWS=[['serial','Serial'],['typeface','Typeface'],['keyboard','Keyboard'],['finish','Finish'],
   ['condition','Condition'],['service','Service history'],['quirks','Quirks'],['includes','Comes with']];
 
  function details(m,o){
   var d=el('div','details');
   d.appendChild(el(o.level||'h3','name',m.name));
+  if(m.status==='bench'&&DEST[m.destination])d.appendChild(el('p','dest',DEST[m.destination]));
   var dl=el('dl','specs'),any=false;
   ROWS.forEach(function(r){
    if(!m[r[0]])return;
