@@ -32,7 +32,7 @@
 <a class="skip" href="#about">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="#top">Gulf Coast Typewriters</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#sale">For sale</a><a href="#services">Services</a><a href="blog/">Blog</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#about">About</a><a href="#sale">For sale</a><a href="#bench">On the bench</a><a href="#collection">Collection</a><a href="#services">Services</a><a href="blog/">Blog</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -57,15 +57,28 @@
 
 <section id="sale"><div class="wrap stack">
 <p class="label">For sale</p>
-<h2>On the bench</h2>
+<h2>Machines for sale</h2>
 <div class="strip" id="sale-strip" hidden>
-<button type="button" class="arrow" id="sale-prev" aria-label="Previous machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="arrow" id="sale-prev" aria-label="Previous machine for sale"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <div class="thumbs" id="sale-thumbs"></div>
-<button type="button" class="arrow" id="sale-next" aria-label="Next machine"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="arrow" id="sale-next" aria-label="Next machine for sale"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 <div class="machine" id="sale-machine"></div>
 <p class="sr" id="sale-live" role="status"></p>
-<noscript><p>The machines for sale need JavaScript to show here. Call <a href="tel:+18505653381">(850) 565-3381</a> or email <a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a> to ask what is on the bench.</p></noscript>
+<noscript><p>The machines for sale need JavaScript to show here. Call <a href="tel:+18505653381">(850) 565-3381</a> or email <a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a> to ask what is for sale.</p></noscript>
+</div></section>
+
+<section id="bench"><div class="wrap stack">
+<p class="label">On the bench</p>
+<h2>Machines I am working on</h2>
+<div class="strip" id="bench-strip" hidden>
+<button type="button" class="arrow" id="bench-prev" aria-label="Previous machine on the bench"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="thumbs" id="bench-thumbs"></div>
+<button type="button" class="arrow" id="bench-next" aria-label="Next machine on the bench"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div class="machine" id="bench-machine"></div>
+<p class="sr" id="bench-live" role="status"></p>
+<noscript><p>The machines on the bench need JavaScript to show here. Call <a href="tel:+18505653381">(850) 565-3381</a> or email <a href="mailto:info@gulfcoasttypewriters.com">info@gulfcoasttypewriters.com</a> to ask what is on the bench.</p></noscript>
 </div></section>
 
 <section id="sold"><div class="wrap stack">
@@ -79,6 +92,19 @@
 <div class="machine" id="sold-machine"></div>
 <p class="sr" id="sold-live" role="status"></p>
 <noscript><p>The sold machines need JavaScript to show here.</p></noscript>
+</div></section>
+
+<section id="collection"><div class="wrap stack">
+<p class="label">Collection</p>
+<h2>My collection</h2>
+<div class="strip" id="collection-strip" hidden>
+<button type="button" class="arrow" id="collection-prev" aria-label="Previous machine in the collection"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="thumbs" id="collection-thumbs"></div>
+<button type="button" class="arrow" id="collection-next" aria-label="Next machine in the collection"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div class="machine" id="collection-machine"></div>
+<p class="sr" id="collection-live" role="status"></p>
+<noscript><p>The collection needs JavaScript to show here.</p></noscript>
 </div></section>
 
 <section id="services"><div class="wrap stack">
@@ -130,19 +156,20 @@
 <script src="assets/posts.js"></script>
 <script src="assets/machines.js"></script>
 <script>
-/* One carousel for each list. p is the id prefix ("sale-" or "sold-"). The machines themselves are in assets/machines.js. */
-function carousel(p,list,sold){
- var sel=0;
+/* One carousel for each section. p is the id prefix ("sale-", "bench-", "sold-" or "collection-") and is also the machine's status. The machines are in assets/machines.js. */
+var EMPTY={sale:'Nothing for sale right now.',bench:'Nothing on the bench right now.',sold:'Nothing sold yet.',collection:'Nothing here yet.'};
+function carousel(status){
+ var p=status+'-',list=machinesWith(status),sel=0;
  /* say: announce the machine now showing (not on first load). refocus: put focus back on the active thumbnail, since the row is rebuilt. */
  function render(say,refocus){
   var host=$(p+'machine');host.textContent='';
   $(p+'strip').hidden=list.length<2;
   var th=$(p+'thumbs');th.textContent='';
-  if(!list.length){host.appendChild(el('p',null,sold?'Nothing sold yet.':'Nothing on the bench right now.'));return}
+  if(!list.length){host.appendChild(el('p',null,EMPTY[status]));return}
   list.forEach(function(x,i){
    var b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',i===sel);
    var q;if(x.photos.length){q=el('img','ph');q.src=x.photos[0];q.alt=''}else{q=el('span','ph');q.setAttribute('aria-hidden','true')}
-   b.appendChild(q);b.appendChild(el('b',null,x.short));if(x.price)b.appendChild(el('span',null,sold?'Sold '+x.price:x.price));
+   b.appendChild(q);b.appendChild(el('b',null,x.short));if(status==='sale'&&x.price)b.appendChild(el('span',null,x.price));
    b.onclick=function(){sel=i;render(true,true)};th.appendChild(b)});
   /* The row is rebuilt on every change, so scroll the active thumbnail back to the middle of it. */
   var cur=th.children[sel];
@@ -150,20 +177,19 @@ function carousel(p,list,sold){
   if(refocus)cur.focus({preventScroll:true});
   var m=list[sel];
   if(say)$(p+'live').textContent='Showing '+m.name+', '+(sel+1)+' of '+list.length;
-  renderMachine(host,m,{sold:sold,base:'',level:'h3',inquireHref:'#contact',
+  renderMachine(host,m,{base:'',level:'h3',inquireHref:'#contact',
    onInquire:function(){$('f-need').value='A Machine For Sale';$('f-model').value=m.name;setTimeout(function(){$('f-msg').focus({preventScroll:true})},400)}});
  }
  $(p+'prev').onclick=function(){sel=(sel+list.length-1)%list.length;render(true)};
  $(p+'next').onclick=function(){sel=(sel+1)%list.length;render(true)};
  render();
 }
-carousel('sale-',MACHINES,false);
-carousel('sold-',SOLD,true);
+['sale','bench','sold','collection'].forEach(carousel);
 if(renderPosts('blog-featured',{base:'blog/',featuredOnly:true,max:3}))$('blog').hidden=false;
 
 /* A listing page's Inquire button comes here as /?machine=<slug>#contact. Fill in the form for that machine. */
 var wanted=new URLSearchParams(location.search).get('machine');
-if(wanted)MACHINES.forEach(function(x){if(x.slug===wanted){$('f-need').value='A Machine For Sale';$('f-model').value=x.name}});
+if(wanted)MACHINES.forEach(function(x){if(x.slug===wanted&&(x.status==='sale'||x.status==='bench')){$('f-need').value='A Machine For Sale';$('f-model').value=x.name}});
 
 /* ---- Google Form connection. See README.md, "Connect the contact form". ---- */
 var GFORM={

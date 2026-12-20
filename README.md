@@ -30,14 +30,15 @@ Workers & Pages > Create > Pages > Upload assets. Upload this folder, then add y
 
 ## Update the site
 
-- Add or change machines: edit `MACHINES` in `assets/machines.js` (it feeds the front page and every listing page).
+- Add or change machines: edit `MACHINES` in `assets/machines.js` (it feeds the front page and every listing page). Every machine uses the same fields (brand, model, year, serial, typeface, keyboard, finish, condition, service, quirks, includes, tdb, specimen, photos). The list at the top of that file explains each one. Empty fields are not shown.
+- Moving a machine between For sale, On the bench, Sold and My collection means changing its `status` to `sale`, `bench`, `sold` or `collection`.
 - Add photos: put JPGs in `assets/` and list them in that machine's `photos`, for example `photos:["assets/molle-1.jpg","assets/molle-2.jpg"]`. Resize them to about 1600px wide first. More than one photo turns on the arrows, counter, swipe and thumbnail row.
 - Each machine for sale has its own page at `/for-sale/<slug>/`, which is the link the Share button copies. To add one:
   1. Add the machine to `MACHINES` with a `slug` (lowercase, dashes).
   2. Copy any `for-sale/<slug>/index.html` to `for-sale/<new-slug>/index.html`. Change the slug in `data-slug`, the `<title>`, the description, `canonical` and `og:url`. Facebook reads those tags, not the script, so they must be in the file.
   3. Once the machine has photos, set `og:image` in its page to the full address of the first photo, for example `https://gulfcoasttypewriters.com/assets/molle-1.jpg`. Until then it shows the logo.
   4. Add the page to `sitemap.xml`.
-- When a machine sells, move it to `SOLD` and keep its slug and its page. An old shared link then shows "Sold for ...". Change the page's `<title>` and descriptions to say it sold.
+- When a machine sells, set its `status` to `"sold"` and `price`, `priceLine` and `ship` to nothing. Keep its slug and its page, so an old shared link shows it as sold. Change the page's `<title>` and descriptions to say it sold.
 - Edit text directly in index.html.
 
 ## Blog

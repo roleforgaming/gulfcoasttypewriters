@@ -1,35 +1,51 @@
-/* ---- Machines for sale. Add a listing by adding an object here. ----
-   slug: lowercase, dashes, no spaces. It is the folder name of the listing page: /for-sale/<slug>/
-   photos: file paths in /assets, first one is the thumbnail. Leave [] until you have photos.
-   Adding a listing also needs its page: for-sale/<slug>/index.html (see README.md). */
+/* ---- Machines. One list, one template. Every machine is the same kind of object. ----
+   To move a machine to another section, change its status. Nothing else.
+     status: "sale"        shows under For sale (Inquire and Share buttons)
+             "bench"       shows under On the bench (Inquire button)
+             "sold"        shows under Sold (no buttons, no price)
+             "collection"  shows under My collection (no buttons)
+   Template fields. Leave a field out, or "", and it is not shown.
+     brand, model, year   build the name, like "Adler Universal 39 (1965)"
+     short                optional. Thumbnail name if "brand model" is too long.
+     serial, typeface, keyboard, finish
+     condition            what works and what does not
+     service              what I have done to it
+     quirks               what a buyer should know
+     includes             what comes with it
+     tdb                  full https:// link to its Typewriter Database page
+     specimen             photo of a line typed on the machine, like "assets/adler-39-type.jpg"
+     photos               file paths in /assets. The first one is the thumbnail. [] until there are photos.
+   For sale only: price (thumbnail), priceLine, ship. Sold prices are not shown.
+   slug: lowercase, dashes. It is the folder name of the listing page /for-sale/<slug>/.
+   Anything with a listing page needs a slug. Keep the slug and the page when a machine sells or moves,
+   so old shared links still work. See README.md. */
 var MACHINES=[
- {slug:"adler-universal-39",name:"Adler Universal 39 (1965)",short:"Adler Universal 39",price:"$125",
-  desc:"Serial 8107744. Cleaned and repaired: the carriage, escapement and ribbon lifter all work. Every key and function works except the tab button. Comes with the original cover (small tear at one corner), a printed copy of the manual and a new bichrome silk ribbon.",
-  priceLine:"$125",ship:"Local pickup only.",
+ {status:"sale",slug:"adler-universal-39",brand:"Adler",model:"Universal 39",year:"1965",serial:"8107744",
+  condition:"Every key and function works except the tab button. The carriage, escapement and ribbon lifter all work.",
+  service:"Cleaned and repaired.",
+  quirks:"The tab button does not work. The cover has a small tear at one corner.",
+  includes:"The original cover, a printed copy of the manual and a new bichrome silk ribbon.",
+  price:"$125",priceLine:"$125",ship:"Local pickup only.",
   photos:["assets/adler-39-1.jpg","assets/adler-39-2.jpg","assets/adler-39-3.jpg","assets/adler-39-4.jpg","assets/adler-39-5.jpg"]},
- {slug:"olympia-monica",name:"Olympia Monica",short:"Olympia Monica",price:"",
-  desc:"Custom cream and blue. Pica type, QWERTZ keyboard. More information coming soon.",
-  priceLine:"",ship:"",photos:[]},
- {slug:"hermes-3000",name:"Hermes 3000, 2nd generation",short:"Hermes 3000",price:"",
-  desc:"Techno. Pica type. More information coming soon.",
-  priceLine:"",ship:"",photos:[]},
- {slug:"olympia-sg3-n",name:"Olympia SG3-N",short:"Olympia SG3-N",price:"",
-  desc:"Elite type. More information coming soon.",
-  priceLine:"",ship:"",photos:[]}
-];
-
-/* ---- Sold. When a machine sells, move its object here from MACHINES and set price to "" (sold prices are not shown).
-   Keep its slug and its listing page, so an old shared link says "Sold" instead of showing an error. ---- */
-var SOLD=[
- {name:"Molle No. 3 (1921)",short:"Molle No. 3",price:"",desc:"",photos:[]},
- {name:"Custom Midnight Blue Pica Olympia SM3",short:"Olympia SM3",price:"",desc:"",photos:[]},
- {name:"1964 SCM Musicwriter",short:"SCM Musicwriter",price:"",desc:"",photos:[]}
+ {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and blue",photos:[]},
+ {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Pica",finish:"Techno",photos:[]},
+ {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:[]},
+ {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
+ {status:"sold",brand:"Molle",model:"No. 3",year:"1921",photos:[]},
+ {status:"sold",brand:"Olympia",model:"SM3",typeface:"Pica",finish:"Custom midnight blue",photos:[]},
+ {status:"sold",brand:"SCM",model:"Musicwriter",year:"1964",photos:[]}
 ];
 
 /* ---- Rendering. No need to edit below this line. ---- */
 var SITE='https://gulfcoasttypewriters.com';
 var $=function(i){return document.getElementById(i)};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+MACHINES.forEach(function(m){
+ m.name=m.brand+' '+m.model+(m.year?' ('+m.year+')':'');
+ m.short=m.short||m.brand+' '+m.model;
+ m.photos=m.photos||[];
+});
+function machinesWith(status){return MACHINES.filter(function(m){return m.status===status})}
 
 (function(){
  var PREV='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
@@ -39,7 +55,7 @@ function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=
  function gallery(m,o){
   var n=m.photos.length,i=0,g=el('div','gallery'),stage=el('div','stage');
   g.appendChild(stage);
-  if(!n){stage.appendChild(el('div','main-photo',o.sold?'Sold':'Photos coming soon'));return g}
+  if(!n){stage.appendChild(el('div','main-photo',m.status==='sold'?'Sold':'Photos coming soon'));return g}
   var img=el('img','main-photo');stage.appendChild(img);
   var count,thumbs=[],strip;
   function show(k){
@@ -93,25 +109,44 @@ function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=
   copy();
  }
 
+ /* The same rows in the same order for every machine. A row with no value is left out. */
+ var ROWS=[['serial','Serial'],['typeface','Typeface'],['keyboard','Keyboard'],['finish','Finish'],
+  ['condition','Condition'],['service','Service history'],['quirks','Quirks'],['includes','Comes with']];
+
  function details(m,o){
   var d=el('div','details');
   d.appendChild(el(o.level||'h3','name',m.name));
-  if(m.desc)d.appendChild(el('p',null,m.desc));
-  if(o.sold){if(m.price)d.appendChild(el('p','price','Sold for '+m.price));return d}
-  if(m.priceLine)d.appendChild(el('p','price',m.priceLine));
-  if(m.ship)d.appendChild(el('p',null,m.ship));
-  var row=el('div','actions'),a=el('a','btn','Inquire about this machine');
-  a.href=o.inquireHref;if(o.onInquire)a.onclick=o.onInquire;
-  row.appendChild(a);
+  var dl=el('dl','specs'),any=false;
+  ROWS.forEach(function(r){
+   if(!m[r[0]])return;
+   dl.appendChild(el('dt',null,r[1]));dl.appendChild(el('dd',null,m[r[0]]));any=true});
+  if(/^https:\/\//.test(m.tdb||'')){
+   var dd=el('dd'),a=el('a',null,'See this model on Typewriter Database');a.href=m.tdb;a.target='_blank';a.rel='noopener';
+   dd.appendChild(a);dl.appendChild(el('dt',null,'Typewriter Database'));dl.appendChild(dd);any=true}
+  if(any)d.appendChild(dl);
+  /* A machine for sale or on the bench with no condition, service or quirks yet says so. */
+  if((m.status==='sale'||m.status==='bench')&&!m.condition&&!m.service&&!m.quirks)d.appendChild(el('p',null,'Coming soon.'));
+
+  if(m.specimen){
+   var fig=el('figure','specimen'),im=el('img');im.src=o.base+m.specimen;im.alt='Type specimen from the '+m.name+': a line typed on the machine';im.loading='lazy';
+   fig.appendChild(im);fig.appendChild(el('figcaption',null,'Type specimen'));d.appendChild(fig)}
+  if(m.status==='sold')return d;
+  if(m.status==='collection')return d;
+  if(m.status==='sale'){
+   if(m.priceLine)d.appendChild(el('p','price',m.priceLine));
+   if(m.ship)d.appendChild(el('p',null,m.ship))}
+  var row=el('div','actions'),b=el('a','btn','Inquire about this machine');
+  b.href=o.inquireHref;if(o.onInquire)b.onclick=o.onInquire;
+  row.appendChild(b);
   var note=el('div','note');note.setAttribute('role','status');
-  if(m.slug){
+  if(m.status==='sale'&&m.slug){
    var s=el('button','btn alt','Share listing');s.type='button';
    s.onclick=function(){share(m,note)};row.appendChild(s)}
   d.appendChild(row);d.appendChild(note);
   return d;
  }
 
- /* o: sold, base (path to the site root from this page), level (heading tag), inquireHref, onInquire */
+ /* o: base (path to the site root from this page), level (heading tag), inquireHref, onInquire */
  window.renderMachine=function(host,m,o){
   host.textContent='';
   host.appendChild(gallery(m,o));host.appendChild(details(m,o));
@@ -120,13 +155,18 @@ function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=
  /* The listing page at /for-sale/<slug>/ holds <main data-slug="..."> with an empty #listing-machine. */
  function renderListing(){
   var host=$('listing-machine'),slug=host.getAttribute('data-slug'),base='../../';
-  function find(list){return list.filter(function(x){return x.slug===slug})[0]}
-  var m=find(MACHINES),s=find(SOLD);
-  if(m)return renderMachine(host,m,{base:base,level:'h1',inquireHref:base+'?machine='+encodeURIComponent(slug)+'#contact'});
-  if(s)return renderMachine(host,s,{sold:true,base:base,level:'h1'});
+  var m=MACHINES.filter(function(x){return x.slug===slug})[0];
+  if(m){
+   /* Point "All machines" and the nav at the section this machine is in now. */
+   var sec=base+'#'+m.status;
+   var back=document.querySelector('.back');if(back)back.href=sec;
+   var cur=document.querySelector('nav a[aria-current]');if(cur)cur.removeAttribute('aria-current');
+   var here=document.querySelector('nav a[href$="#'+m.status+'"]');if(here)here.setAttribute('aria-current','page');
+   return renderMachine(host,m,{base:base,level:'h1',inquireHref:base+'?machine='+encodeURIComponent(slug)+'#contact'});
+  }
   host.textContent='';
   var d=el('div','details');d.appendChild(el('h1','name','This listing is gone'));
-  d.appendChild(el('p',null,'That machine is no longer listed. Here is what is on the bench now.'));
+  d.appendChild(el('p',null,'That machine is no longer listed. Here is what is for sale now.'));
   var a=el('a','btn','See the machines for sale');a.href=base+'#sale';d.appendChild(a);host.appendChild(d);
  }
  if($('listing-machine'))renderListing();
