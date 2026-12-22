@@ -7,6 +7,7 @@
    Template fields. Leave a field out, or "", and it is not shown.
      brand, model, year   build the name, like "Adler Universal 39 (1965)"
      short                optional. Thumbnail name if "brand model" is too long.
+     description          a short plain note shown under the name
      serial, typeface, keyboard, finish
      condition            what works and what does not
      service              what I have done to it
@@ -35,8 +36,8 @@ var MACHINES=[
  {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:["assets/olympia-sg3-n-1.jpg"]},
  {status:"bench",brand:"Remington",model:"Noiseless Model Seven",year:"1947",photos:["assets/remington-noiseless-7-1.jpg","assets/remington-noiseless-7-2.jpg","assets/remington-noiseless-7-3.jpg"]},
  {status:"bench",brand:"Royal",model:"Quiet De Luxe",photos:["assets/royal-quiet-de-luxe-1.jpg"]},
- {status:"bench",brand:"Royal",model:"Model O",photos:["assets/royal-model-o-1.jpg"]},
- {status:"bench",brand:"Facit",model:"1620",inquire:false,photos:["assets/facit-1620-1.jpg"]},
+ {status:"bench",brand:"Royal",model:"Model O",description:"On the bench for a cleanup and assessment. I have not decided whether it will go up for sale or into my collection.",photos:["assets/royal-model-o-1.jpg"]},
+ {status:"bench",brand:"Facit",model:"1620",inquire:false,description:"A repair job for a customer. On the bench for a carriage repair and assessment.",photos:["assets/facit-1620-1.jpg"]},
  {status:"collection",brand:"Smith-Corona",model:"Silent-Super",photos:["assets/smith-corona-silent-super-1.jpg"]},
  {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
  {status:"sold",brand:"Molle",model:"No. 3",year:"1921",specimen:"assets/molle-no-3-type.jpg",photos:["assets/molle-no-3-2.jpg","assets/molle-no-3-3.jpg","assets/molle-no-3-1.jpg","assets/molle-no-3-4.jpg","assets/molle-no-3-5.jpg","assets/molle-no-3-6.jpg","assets/molle-no-3-7.jpg"]},
@@ -164,6 +165,7 @@ function machinesWith(status){return MACHINES.filter(function(m){return m.status
   var d=el('div','details');
   d.appendChild(el(o.level||'h3','name',m.name));
   if(m.status==='bench'&&DEST[m.destination])d.appendChild(el('p','dest',DEST[m.destination]));
+  if(m.description)d.appendChild(el('p',null,m.description));
   var dl=el('dl','specs'),any=false;
   ROWS.forEach(function(r){
    if(!m[r[0]])return;
@@ -173,7 +175,7 @@ function machinesWith(status){return MACHINES.filter(function(m){return m.status
    dd.appendChild(a);dl.appendChild(el('dt',null,'Typewriter Database'));dl.appendChild(dd);any=true}
   if(any)d.appendChild(dl);
   /* A machine for sale or on the bench with no condition, service or quirks yet says so. */
-  if((m.status==='sale'||m.status==='bench')&&!m.condition&&!m.service&&!m.quirks)d.appendChild(el('p',null,'Coming soon.'));
+  if((m.status==='sale'||m.status==='bench')&&!m.description&&!m.condition&&!m.service&&!m.quirks)d.appendChild(el('p',null,'Coming soon.'));
 
   if(m.specimen){
    var fig=el('figure','specimen'),im=el('img');im.src=o.base+m.specimen;im.alt='Type specimen from the '+m.name+': a line typed on the machine';im.loading='lazy';
