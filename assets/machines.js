@@ -17,6 +17,7 @@
      photos               file paths in /assets. The first one is the thumbnail. [] until there are photos.
      destination          bench machines only. "sale" shows "Planned for sale". "collection" shows "Planned for my collection".
                           Leave it out if undecided. When the machine moves sections, change its status and remove this.
+     inquire              false hides the Inquire button, for a customer's machine. Leave it out otherwise.
    For sale only: price (thumbnail), priceLine, ship. Sold prices are not shown.
    slug: lowercase, dashes. It is the folder name of the listing page /for-sale/<slug>/.
    Anything with a listing page needs a slug. Keep the slug and the page when a machine sells or moves,
@@ -34,6 +35,8 @@ var MACHINES=[
  {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:["assets/olympia-sg3-n-1.jpg"]},
  {status:"bench",brand:"Remington",model:"Noiseless Model Seven",year:"1947",photos:["assets/remington-noiseless-7-1.jpg","assets/remington-noiseless-7-2.jpg","assets/remington-noiseless-7-3.jpg"]},
  {status:"bench",brand:"Royal",model:"Quiet De Luxe",photos:["assets/royal-quiet-de-luxe-1.jpg"]},
+ {status:"bench",brand:"Royal",model:"Model O",photos:["assets/royal-model-o-1.jpg"]},
+ {status:"bench",brand:"Facit",model:"1620",inquire:false,photos:["assets/facit-1620-1.jpg"]},
  {status:"collection",brand:"Smith-Corona",model:"Silent-Super",photos:["assets/smith-corona-silent-super-1.jpg"]},
  {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
  {status:"sold",brand:"Molle",model:"No. 3",year:"1921",specimen:"assets/molle-no-3-type.jpg",photos:["assets/molle-no-3-2.jpg","assets/molle-no-3-3.jpg","assets/molle-no-3-1.jpg","assets/molle-no-3-4.jpg","assets/molle-no-3-5.jpg","assets/molle-no-3-6.jpg","assets/molle-no-3-7.jpg"]},
@@ -176,7 +179,7 @@ function machinesWith(status){return MACHINES.filter(function(m){return m.status
    var fig=el('figure','specimen'),im=el('img');im.src=o.base+m.specimen;im.alt='Type specimen from the '+m.name+': a line typed on the machine';im.loading='lazy';
    fig.appendChild(im);fig.appendChild(el('figcaption',null,'Type specimen'));d.appendChild(fig)}
   if(m.status==='sold')return d;
-  if(m.status==='collection')return d;
+  if(m.status==='collection'||m.inquire===false)return d;
   if(m.status==='sale'){
    d.appendChild(el('p','price',m.priceLine||'Coming soon'));
    if(m.ship)d.appendChild(el('p',null,m.ship))}
