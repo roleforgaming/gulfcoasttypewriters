@@ -31,7 +31,14 @@ var MACHINES=[
   includes:"The original cover, a printed copy of the manual and a new bichrome silk ribbon.",
   price:"$75",priceLine:"$75",ship:"Local pickup or shipping. The carriage is removable and can be shipped separately.",
   photos:["assets/adler-39-1.jpg","assets/adler-39-2.jpg","assets/adler-39-3.jpg","assets/adler-39-4.jpg","assets/adler-39-5.jpg"]},
- {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and blue",photos:[]},
+ {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and midnight blue",
+  description:"Basket shift.",
+  service:"Cleaned and repainted.",
+  quirks:"The red Olympia emblem is missing.",
+  includes:"No case.",
+  price:"$125",priceLine:"$125",
+  specimen:"assets/olympia-monica-type.jpg",
+  photos:["assets/olympia-monica-1.jpg","assets/olympia-monica-2.jpg","assets/olympia-monica-3.jpg"]},
  {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Techno pica",specimen:"assets/hermes-3000-type.jpg",photos:["assets/hermes-3000-1.jpg"]},
  {status:"sale",slug:"olympia-sg3-n",brand:"Olympia",model:"SG3-N",typeface:"Elite",photos:["assets/olympia-sg3-n-1.jpg"]},
  {status:"bench",brand:"Remington",model:"Noiseless Model Seven",year:"1947",photos:["assets/remington-noiseless-7-1.jpg","assets/remington-noiseless-7-2.jpg","assets/remington-noiseless-7-3.jpg"]},
@@ -42,7 +49,7 @@ var MACHINES=[
  {status:"sold",brand:"Optima",model:"Humber 88",typeface:"Elite, 12 characters per inch",specimen:"assets/optima-humber-88-type.jpg",photos:["assets/optima-humber-88-1.jpg","assets/optima-humber-88-2.jpg","assets/optima-humber-88-3.jpg","assets/optima-humber-88-4.jpg","assets/optima-humber-88-5.jpg","assets/optima-humber-88-6.jpg","assets/optima-humber-88-7.jpg","assets/optima-humber-88-8.jpg","assets/optima-humber-88-9.jpg","assets/optima-humber-88-10.jpg","assets/optima-humber-88-11.jpg","assets/optima-humber-88-12.jpg"]},
  {status:"sold",brand:"Molle",model:"No. 3",year:"1921",specimen:"assets/molle-no-3-type.jpg",photos:["assets/molle-no-3-2.jpg","assets/molle-no-3-3.jpg","assets/molle-no-3-1.jpg","assets/molle-no-3-4.jpg","assets/molle-no-3-5.jpg","assets/molle-no-3-6.jpg","assets/molle-no-3-7.jpg"]},
  {status:"sold",brand:"Olympia",model:"SM3",typeface:"Pica",finish:"Custom midnight blue",specimen:"assets/olympia-sm3-type.jpg",photos:["assets/olympia-sm3-1.jpg","assets/olympia-sm3-2.jpg","assets/olympia-sm3-3.jpg","assets/olympia-sm3-4.jpg","assets/olympia-sm3-5.jpg","assets/olympia-sm3-6.jpg"]},
- {status:"sold",brand:"SCM",model:"Musicwriter",year:"1964",photos:[]}
+ {status:"sold",brand:"SCM",model:"Musicwriter",year:"1964",specimen:"assets/scm-musicwriter-type.jpg",photos:["assets/scm-musicwriter-1.jpg","assets/scm-musicwriter-2.jpg","assets/scm-musicwriter-3.jpg","assets/scm-musicwriter-4.jpg","assets/scm-musicwriter-5.jpg","assets/scm-musicwriter-6.jpg","assets/scm-musicwriter-7.jpg"]}
 ];
 
 /* ---- Rendering. No need to edit below this line. ---- */
