@@ -39,7 +39,7 @@ var MACHINES=[
  {status:"bench",brand:"Royal",model:"Model O",description:"On the bench for a cleanup and assessment. I have not decided whether it will go up for sale or into my collection.",photos:["assets/royal-model-o-1.jpg"]},
  {status:"bench",brand:"Facit",model:"1620",inquire:false,description:"A repair job for a customer. On the bench for a carriage repair and assessment.",photos:["assets/facit-1620-1.jpg"]},
  {status:"collection",brand:"Smith-Corona",model:"Silent-Super",photos:["assets/smith-corona-silent-super-1.jpg"]},
- {status:"sold",brand:"Optima",model:"Humber 88",photos:[]},
+ {status:"sold",brand:"Optima",model:"Humber 88",typeface:"Elite, 12 characters per inch",specimen:"assets/optima-humber-88-type.jpg",photos:["assets/optima-humber-88-1.jpg","assets/optima-humber-88-2.jpg","assets/optima-humber-88-3.jpg","assets/optima-humber-88-4.jpg","assets/optima-humber-88-5.jpg","assets/optima-humber-88-6.jpg","assets/optima-humber-88-7.jpg","assets/optima-humber-88-8.jpg","assets/optima-humber-88-9.jpg","assets/optima-humber-88-10.jpg","assets/optima-humber-88-11.jpg","assets/optima-humber-88-12.jpg"]},
  {status:"sold",brand:"Molle",model:"No. 3",year:"1921",specimen:"assets/molle-no-3-type.jpg",photos:["assets/molle-no-3-2.jpg","assets/molle-no-3-3.jpg","assets/molle-no-3-1.jpg","assets/molle-no-3-4.jpg","assets/molle-no-3-5.jpg","assets/molle-no-3-6.jpg","assets/molle-no-3-7.jpg"]},
  {status:"sold",brand:"Olympia",model:"SM3",typeface:"Pica",finish:"Custom midnight blue",photos:[]},
  {status:"sold",brand:"SCM",model:"Musicwriter",year:"1964",photos:[]}
