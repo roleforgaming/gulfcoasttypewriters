@@ -27,7 +27,7 @@ var MACHINES=[
   service:"Cleaned and repaired.",
   quirks:"The tab button does not work. The cover has a small tear at one corner.",
   includes:"The original cover, a printed copy of the manual and a new bichrome silk ribbon.",
-  price:"$125",priceLine:"$125",ship:"Local pickup only.",
+  price:"$75",priceLine:"$75",ship:"Local pickup or shipping. The carriage is removable and can be shipped separately.",
   photos:["assets/adler-39-1.jpg","assets/adler-39-2.jpg","assets/adler-39-3.jpg","assets/adler-39-4.jpg","assets/adler-39-5.jpg"]},
  {status:"sale",slug:"olympia-monica",brand:"Olympia",model:"Monica",typeface:"Pica",keyboard:"QWERTZ",finish:"Custom cream and blue",photos:[]},
  {status:"sale",slug:"hermes-3000",brand:"Hermes",model:"3000, 2nd generation",short:"Hermes 3000",typeface:"Techno pica",specimen:"assets/hermes-3000-type.jpg",photos:["assets/hermes-3000-1.jpg"]},
