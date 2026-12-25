@@ -8,6 +8,7 @@ var POSTS=[
  {slug:"skyriter",date:"2026-12-24",title:"Skyriter",thumb:"assets/skyriter-1.jpg",summary:"A typewriter comic strip."},
  {slug:"allclean",date:"2026-12-25",title:"allclean",thumb:"assets/allclean-1.jpg",summary:"A typewriter comic strip."},
  {slug:"for-writing",date:"2026-12-25",title:"For Writing",thumb:"assets/for-writing-thumb.jpg",summary:"A typewriter comic strip."},
+ {slug:"to-the-return",date:"2026-12-25",title:"To the Return",thumb:"assets/to-the-return-1.jpg",summary:"A typewriter comic strip."},
 ];
 
 /* ---- Rendering. No need to edit below this line. ---- */
