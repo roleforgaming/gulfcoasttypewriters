@@ -3,6 +3,7 @@
    date: YYYY-MM-DD, newest date shows first
    featured: true to show it in "From the blog" on the front page (the 3 newest featured posts show) */
 var POSTS=[
+ {slug:"decor-only",date:"2026-12-24",title:"Decor Only",summary:"A typewriter comic strip."},
 ];
 
 /* ---- Rendering. No need to edit below this line. ---- */
