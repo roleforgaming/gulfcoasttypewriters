@@ -4,6 +4,7 @@
    thumb: picture for the card on /blog/, for example "assets/my-post-1.jpg" (cropped from the top)
    featured: true to show it in "From the blog" on the front page (the 3 newest featured posts show) */
 var POSTS=[
+ {slug:"skyriter",date:"2026-12-24",title:"Skyriter",thumb:"assets/skyriter-1.jpg",summary:"A typewriter comic strip."},
  {slug:"decor-only",date:"2026-12-24",title:"Decor Only",thumb:"assets/decor-only-1.jpg",summary:"A typewriter comic strip."},
 ];
 
