@@ -99,6 +99,7 @@ Template for `comics/<slug>/index.html` (change the title, description, date and
 <p>Paragraph.</p>
 <figure><img src="../../assets/SLUG-1.jpg" alt="Describe the photo"><figcaption>Caption.</figcaption></figure>
 </div>
+<p class="ai-note">All comics represent my own human experiences, thoughts, and ideas, but the actual comic graphics are made by AI.</p>
 <nav class="pager" id="pager" data-slug="SLUG" aria-label="Comics"></nav>
 </article></section>
 </main>
