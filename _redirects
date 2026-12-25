@@ -1,0 +1,8 @@
+# /blog moved to /comics
+/blog /comics/ 301
+/blog/ /comics/ 301
+/blog/* /comics/:splat 301
+# Temporary: pages not ready yet go to Coming Soon. Delete these lines to bring them back.
+/home / 302
+/home.html / 302
+/for-sale/* / 302

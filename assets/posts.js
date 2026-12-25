@@ -1,7 +1,7 @@
 /* ---- Comics. List them in story order, the earliest event first. Previous and Next follow this order. ---- 
-   slug: the folder name under /blog/ (lowercase, dashes, no spaces)
+   slug: the folder name under /comics/ (lowercase, dashes, no spaces)
    date: YYYY-MM-DD, the day it was posted
-   thumb: picture for the card on /blog/, for example "assets/my-post-1.jpg" (cropped from the top)
+   thumb: picture for the card on /comics/, for example "assets/my-post-1.jpg" (cropped from the top)
    featured: true to show it in "From the comic" on the front page (the 3 newest featured posts show) */
 var POSTS=[
  {slug:"decor-only",date:"2026-12-24",title:"Decor Only",thumb:"assets/decor-only-1.jpg",summary:"A typewriter comic strip."},
@@ -14,7 +14,7 @@ var POSTS=[
 (function(){
  function mk(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
  function fmt(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}
- /* opts: base (path to the /blog/ folder from this page), featuredOnly, max, thumbs (show pictures). Returns how many posts were drawn. */
+ /* opts: base (path to the /comics/ folder from this page), featuredOnly, max, thumbs (show pictures). Returns how many posts were drawn. */
  window.renderPosts=function(id,opts){
   var host=document.getElementById(id);if(!host)return 0;
   var list=POSTS.slice();

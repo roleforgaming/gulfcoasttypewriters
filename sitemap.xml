@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://gulfcoasttypewriters.com/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://gulfcoasttypewriters.com/for-sale/adler-universal-39/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://gulfcoasttypewriters.com/for-sale/olympia-monica/</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://gulfcoasttypewriters.com/for-sale/hermes-3000/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://gulfcoasttypewriters.com/for-sale/olympia-sg3-n/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://gulfcoasttypewriters.com/blog/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://gulfcoasttypewriters.com/blog/decor-only/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://gulfcoasttypewriters.com/blog/skyriter/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://gulfcoasttypewriters.com/blog/allclean/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://gulfcoasttypewriters.com/blog/for-writing/</loc><lastmod>2026-12-25</lastmod></url>
+<!-- hidden for now: <url><loc>https://gulfcoasttypewriters.com/for-sale/adler-universal-39/</loc><lastmod>2026-12-19</lastmod></url> -->
+<!-- hidden for now: <url><loc>https://gulfcoasttypewriters.com/for-sale/olympia-monica/</loc><lastmod>2026-12-21</lastmod></url> -->
+<!-- hidden for now: <url><loc>https://gulfcoasttypewriters.com/for-sale/hermes-3000/</loc><lastmod>2026-12-19</lastmod></url> -->
+<!-- hidden for now: <url><loc>https://gulfcoasttypewriters.com/for-sale/olympia-sg3-n/</loc><lastmod>2026-12-19</lastmod></url> -->
+  <url><loc>https://gulfcoasttypewriters.com/comics/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gulfcoasttypewriters.com/comics/decor-only/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gulfcoasttypewriters.com/comics/skyriter/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gulfcoasttypewriters.com/comics/allclean/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://gulfcoasttypewriters.com/comics/for-writing/</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

@@ -1,6 +1,6 @@
 # Gulf Coast Typewriters website
 
-A one-page site (index.html), a blog (blog/), a shared stylesheet (assets/site.css) and a logo. No server code and no build step.
+A Coming Soon page (index.html), the comics (comics/), the full home page kept for later (home.html, hidden by _redirects), a shared stylesheet (assets/site.css) and a logo. No server code and no build step.
 
 ## Connect the contact form (Google Forms + Google Sheets)
 
@@ -41,23 +41,23 @@ Workers & Pages > Create > Pages > Upload assets. Upload this folder, then add y
 - When a machine sells, set its `status` to `"sold"` and `price`, `priceLine` and `ship` to nothing. Keep its slug and its page, so an old shared link shows it as sold. Change the page's `<title>` and descriptions to say it sold.
 - Edit text directly in index.html.
 
-## Comic (the `/blog/` folder)
+## Comic (the `/comics/` folder)
 
-- The list of posts is `POSTS` at the top of `assets/posts.js`. It feeds the "From the comic" section on the front page (posts with `featured:true`, newest 3) and the list at `/blog/`.
-- Each post is a folder with one file: `blog/<slug>/index.html`. The slug is lowercase with dashes, no spaces.
-- The `/blog/` page is a grid. Set `thumb` on each post to the picture for its card (cropped to 8:5 from the top). Without one the card shows the logo.
+- The list of posts is `POSTS` at the top of `assets/posts.js`. It feeds the "From the comic" section on the front page (posts with `featured:true`, newest 3) and the list at `/comics/`.
+- Each post is a folder with one file: `comics/<slug>/index.html`. The slug is lowercase with dashes, no spaces.
+- The `/comics/` page is a grid. Set `thumb` on each post to the picture for its card (cropped to 8:5 from the top). Without one the card shows the logo.
 - Post photos go in `assets/` as JPGs, about 1600px wide, named `<slug>-1.jpg`, `<slug>-2.jpg`.
-- If `POSTS` is empty, the front page hides the blog section and `/blog/` says "First posts coming soon."
+- If `POSTS` is empty, the front page hides the blog section and `/comics/` says "First posts coming soon."
 
 To add a post:
 
-1. Create `blog/<slug>/index.html` from the template below.
+1. Create `comics/<slug>/index.html` from the template below.
 2. Add an entry to `POSTS` in story order (the earliest event first, so a new one usually goes at the bottom) in `assets/posts.js`:
    `{slug:"my-post",date:"2026-12-19",title:"My post",thumb:"assets/my-post-1.jpg",summary:"One or two sentences.",featured:true},`
-3. Add the post to `sitemap.xml`: `<url><loc>https://gulfcoasttypewriters.com/blog/SLUG/</loc><lastmod>2026-12-19</lastmod></url>`. With the first post, also add `https://gulfcoasttypewriters.com/blog/`.
-4. Open the front page, `/blog/` and the post at desktop and phone width before pushing.
+3. Add the post to `sitemap.xml`: `<url><loc>https://gulfcoasttypewriters.com/comics/SLUG/</loc><lastmod>2026-12-19</lastmod></url>`. With the first post, also add `https://gulfcoasttypewriters.com/comics/`.
+4. Open the front page, `/comics/` and the post at desktop and phone width before pushing.
 
-Template for `blog/<slug>/index.html` (change the title, description, date and body):
+Template for `comics/<slug>/index.html` (change the title, description, date and body):
 
 ```html
 <!doctype html>
@@ -67,12 +67,12 @@ Template for `blog/<slug>/index.html` (change the title, description, date and b
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POST TITLE | Gulf Coast Typewriters</title>
 <meta name="description" content="One or two sentences.">
-<link rel="canonical" href="https://gulfcoasttypewriters.com/blog/SLUG/">
+<link rel="canonical" href="https://gulfcoasttypewriters.com/comics/SLUG/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Gulf Coast Typewriters">
 <meta property="og:title" content="POST TITLE">
 <meta property="og:description" content="One or two sentences.">
-<meta property="og:url" content="https://gulfcoasttypewriters.com/blog/SLUG/">
+<meta property="og:url" content="https://gulfcoasttypewriters.com/comics/SLUG/">
 <meta property="og:image" content="https://gulfcoasttypewriters.com/assets/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -85,9 +85,8 @@ Template for `blog/<slug>/index.html` (change the title, description, date and b
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="../../">Gulf Coast Typewriters</a>
-<nav aria-label="Main"><a href="../../#about">About</a><a href="../../#sale">For sale</a><a href="../../#services">Services</a><a href="../" aria-current="page">Comic</a><a href="../../#contact">Contact</a></nav>
+<header class="top bare"><div class="wrap">
+<a class="brand" href="../">Gulf Coast Typewriters</a>
 </div></header>
 
 <main id="content">

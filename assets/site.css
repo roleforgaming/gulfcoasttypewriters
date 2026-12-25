@@ -168,3 +168,8 @@ nav a[aria-current=page]{color:var(--teal);text-decoration:underline}
  .posts{grid-template-columns:1fr}
  .page h1,.post h1{font-size:2rem;line-height:2.25rem}
 }
+
+/* Coming Soon page, and the comic header (no menu, so it is not pinned) */
+.soon{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center}
+.soon img{width:100%;max-width:560px;height:auto}
+header.top.bare{position:static}
