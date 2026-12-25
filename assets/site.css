@@ -147,6 +147,9 @@ nav a[aria-current=page]{color:var(--teal);text-decoration:underline}
 .post-card h3 a::after{content:"";position:absolute;inset:0}
 .meta{font-size:0.875rem;line-height:1.25rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .page .wrap,.post .wrap{max-width:720px}
+.page.gallery .wrap{max-width:1120px}
+.post-card .post-thumb{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;border:0;padding:0;border-radius:4px;background:var(--white)}
+.post-card .post-thumb.logo{object-fit:contain}
 .page h1,.post h1{font-size:2.5rem;line-height:2.875rem}
 .back{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;font-weight:700;color:var(--navy)}
 .post .head{display:flex;flex-direction:column;gap:12px}

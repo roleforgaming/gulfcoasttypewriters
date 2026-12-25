@@ -45,6 +45,7 @@ Workers & Pages > Create > Pages > Upload assets. Upload this folder, then add y
 
 - The list of posts is `POSTS` at the top of `assets/posts.js`. It feeds the "From the blog" section on the front page (posts with `featured:true`, newest 3) and the list at `/blog/`.
 - Each post is a folder with one file: `blog/<slug>/index.html`. The slug is lowercase with dashes, no spaces.
+- The `/blog/` page is a grid. Set `thumb` on each post to the picture for its card (cropped to 8:5 from the top). Without one the card shows the logo.
 - Post photos go in `assets/` as JPGs, about 1600px wide, named `<slug>-1.jpg`, `<slug>-2.jpg`.
 - If `POSTS` is empty, the front page hides the blog section and `/blog/` says "First posts coming soon."
 
@@ -52,7 +53,7 @@ To add a post:
 
 1. Create `blog/<slug>/index.html` from the template below.
 2. Add an entry at the top of `POSTS` in `assets/posts.js`:
-   `{slug:"my-post",date:"2026-12-19",title:"My post",summary:"One or two sentences.",featured:true},`
+   `{slug:"my-post",date:"2026-12-19",title:"My post",thumb:"assets/my-post-1.jpg",summary:"One or two sentences.",featured:true},`
 3. Add the post to `sitemap.xml`: `<url><loc>https://gulfcoasttypewriters.com/blog/SLUG/</loc><lastmod>2026-12-19</lastmod></url>`. With the first post, also add `https://gulfcoasttypewriters.com/blog/`.
 4. Open the front page, `/blog/` and the post at desktop and phone width before pushing.
 
