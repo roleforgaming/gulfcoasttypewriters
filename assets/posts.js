@@ -9,6 +9,7 @@ var POSTS=[
  {slug:"allclean",date:"2026-12-25",title:"allclean",thumb:"assets/allclean-1.jpg",summary:"A typewriter comic strip."},
  {slug:"for-writing",date:"2026-12-25",title:"For Writing",thumb:"assets/for-writing-thumb.jpg",summary:"A typewriter comic strip."},
  {slug:"to-the-return",date:"2026-12-25",title:"To the Return",thumb:"assets/to-the-return-1.jpg",summary:"A typewriter comic strip."},
+ {slug:"shelf-space",date:"2026-12-30",title:"Shelf Space",thumb:"assets/shelf-space-1.jpg",summary:"A typewriter comic strip."},
 ];
 
 /* ---- Rendering. No need to edit below this line. ---- */
